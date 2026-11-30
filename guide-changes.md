@@ -1,17 +1,15 @@
 # Schimbări în ghid — 2026-11-30
 
-Locuri: 2051 → 2049. Apărute 0 · dispărute 2 · redenumite 2 · schimbate 0 · site-uri moarte 26.
+Locuri: 2049 → 2049. Apărute 0 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 26.
 
 ## Redenumite
-- Spital Premiere → **Spitalul Regina Maria (fost Premiere)** (hospital) · https://www.openstreetmap.org/?mlat=45.77918&mlon=21.21928#map=19/45.77918/21.21928
-- Koala Market → **Kaola Market** (convenience) · https://www.openstreetmap.org/?mlat=45.73827&mlon=21.23795#map=19/45.73827/21.23795
+- nimic
 
 ## Au apărut
 - nimic
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
-- Restaurant Zorile (restaurant) — Strada Liege 14A · https://www.openstreetmap.org/?mlat=45.77426&mlon=21.21926#map=19/45.77426/21.21926
-- Agil (convenience) · https://www.openstreetmap.org/?mlat=45.73882&mlon=21.23859#map=19/45.73882/21.23859
+- nimic
 
 ## Schimbate
 - nimic
