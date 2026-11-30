@@ -6,7 +6,7 @@
       "icon": "🎄",
       "n": "Târgul de Crăciun",
       "en": "Christmas Market",
-      "from": "2026-11-29",
+      "from": "2026-11-28",
       "to": "2027-01-07",
       "web": "https://www.casadeculturatm.ro/",
       "venues": [
@@ -36,7 +36,969 @@
           "lo": 21.22898
         }
       ],
-      "prog": []
+      "prog": [
+        {
+          "d": "2026-11-28",
+          "t": "17:30",
+          "n": "Muzica militară a Brigăzii 18 ISR „Decebal”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-11-28",
+          "t": "18:00",
+          "n": "Christmas Rock Trilogy",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-11-28",
+          "t": "19:00",
+          "n": "Narcisa Suciu",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-11-29",
+          "t": "17:00",
+          "n": "Sweet Dance Studio",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-11-29",
+          "t": "17:20",
+          "n": "STR 8 Collective",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-11-29",
+          "t": "18:20",
+          "n": "Box Office",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-11-29",
+          "t": "19:20",
+          "n": "DJ Zolee Vee",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-01",
+          "t": "18:00",
+          "n": "Feli & Ansamblul Timișul",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-02",
+          "t": "17:00",
+          "n": "Active Dance Studio",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-02",
+          "t": "17:20",
+          "n": "Iasmina Armioni & Expresiv Band",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-02",
+          "t": "17:40",
+          "n": "„Florile iernii”, Perfect music",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-02",
+          "t": "18:40",
+          "n": "Grupul Primul AChord",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-02",
+          "t": "19:10",
+          "n": "Asociația Culturală „Artistul de Mâine”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "17:00",
+          "n": "Școala Gimnazială Nr. 27",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "17:15",
+          "n": "Chromatik Art",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "18:00",
+          "n": "Mini Mini Reflex",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "18:30",
+          "n": "Corul Liceului Teoretic Wendy Kids",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "18:45",
+          "n": "Colinde tradiționale, clasa de canto Gabi Zaharia",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "19:15",
+          "n": "Grupul „Icoane Bănățene”, Roxana Rozovlean",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-03",
+          "t": "20:00",
+          "n": "Colinde din județele Timiș și Arad",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-04",
+          "t": "17:00",
+          "n": "Palatul Copiilor – muzică ușoară",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-04",
+          "t": "17:50",
+          "n": "Corul de copii „Zvezdice” (Leskovac, Serbia)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-04",
+          "t": "18:15",
+          "n": "Incubatorul de Artă",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-04",
+          "t": "19:15",
+          "n": "Dana Varadi & Magnetical Muse",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-04",
+          "t": "20:00",
+          "n": "Versus",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-05",
+          "t": "17:00",
+          "n": "Corul de copii „Zvezdice” (Leskovac, Serbia)",
+          "v": 0,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-05",
+          "t": "17:00",
+          "n": "Școala de canto Diana Matei",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-05",
+          "t": "18:00",
+          "n": "Piano Sky",
+          "v": 3,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-05",
+          "t": "18:00",
+          "n": "Jazz Tribe Quartet",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-05",
+          "t": "18:00",
+          "n": "Alina Mihocaș & Ionuț Dorobanțu",
+          "v": 0,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-05",
+          "t": "18:00",
+          "n": "„Brăduțul și omul de zăpadă”, Magic OZ (la patinoar)",
+          "v": 0,
+          "k": "kids"
+        },
+        {
+          "d": "2026-12-05",
+          "t": "19:00",
+          "n": "JazzyBIT & K-lu",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-05",
+          "t": "19:00",
+          "n": "Piano Sky",
+          "v": 3,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-05",
+          "t": "20:00",
+          "n": "Cleopatra Stratan",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-05",
+          "t": "20:00",
+          "n": "Piano Sky",
+          "v": 3,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-06",
+          "t": "17:00",
+          "n": "Leru-i, Doamne, Ler (Festival de colinde)",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-06",
+          "t": "18:30",
+          "n": "Ansamblul „Timișul” Tineret",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-06",
+          "t": "19:30",
+          "n": "Ansamblul „Timișul” & Corala „Contrast”",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-08",
+          "t": "17:00",
+          "n": "ACS Top Dance",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-08",
+          "t": "17:30",
+          "n": "Tip-Top Club",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-08",
+          "t": "18:00",
+          "n": "Atelierul de Folk, Giroc",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-08",
+          "t": "18:30",
+          "n": "Școala de Balet Denisse",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-08",
+          "t": "18:50",
+          "n": "Corul 60 + al ASCMT (Asociația Seniorilor)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-08",
+          "t": "19:10",
+          "n": "Școala Ramona Ghimpu",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-08",
+          "t": "20:10",
+          "n": "MRB School",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "17:00",
+          "n": "B Dance Squad",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "17:20",
+          "n": "Ansamblul „Hora Timișului”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "17:50",
+          "n": "Ansamblul „Florile Bârzavei”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "18:00",
+          "n": "Aly Dance",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "18:30",
+          "n": "Anne Dance Studio",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "19:00",
+          "n": "Hobby Art",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-09",
+          "t": "19:30",
+          "n": "Școala de Muzică „Elias Meici”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-10",
+          "t": "17:00",
+          "n": "Colectivul de dans „Fusion Dance Academy”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-10",
+          "t": "17:15",
+          "n": "Generația Muzicii",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-10",
+          "t": "18:15",
+          "n": "Akusti K",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-10",
+          "t": "19:15",
+          "n": "Facultatea de Muzică, clasa Diana Matei",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-10",
+          "t": "20:15",
+          "n": "The Mood",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-11",
+          "t": "17:00",
+          "n": "Facultatea de Muzică – grup vocal",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-11",
+          "t": "17:30",
+          "n": "OSUT Band",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-11",
+          "t": "18:00",
+          "n": "Bela Luna Band",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-11",
+          "t": "19:00",
+          "n": "Van der Cris",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-11",
+          "t": "20:00",
+          "n": "Taxi",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-12",
+          "t": "17:00",
+          "n": "BIST Voices, British School",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "17:00",
+          "n": "Alex Cena & Maria Busuioc",
+          "v": 0,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "17:15",
+          "n": "Corala „Steluțe bănățene”, Liliana Sivu Badea",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "17:30",
+          "n": "Liceul de Artă „Ion Vidu”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "18:00",
+          "n": "Colinde din repertoriul românesc și internațional",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "18:30",
+          "n": "Dinamic Dance",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "19:00",
+          "n": "Voyage Solaire",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "19:30",
+          "n": "Rhythm Architecs",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-12",
+          "t": "20:00",
+          "n": "Acoustic Boyz",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-13",
+          "t": "17:00",
+          "n": "Beg Art și Antidot",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-13",
+          "t": "18:00",
+          "n": "Flores & Guests",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-13",
+          "t": "18:30",
+          "n": "Abyss",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-13",
+          "t": "19:15",
+          "n": "Pragu de Sus",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-15",
+          "t": "17:00",
+          "n": "Ansamblul „Dudeșteana”, Dudeștii Noi",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "17:20",
+          "n": "Ansamblul „Lighezana” (Pădureni)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "17:40",
+          "n": "Ansamblul „Flori Bănățene”, Topolovățu Mare",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "17:50",
+          "n": "Ansamblul „Timișul Șăgean”, Șag",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "18:00",
+          "n": "Ansamblul „Flori din Câmpie” (Giarmata Vii)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "18:15",
+          "n": "Ansamblul „Pusta Banatului” (Timișoara)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "18:30",
+          "n": "Ansamblul „Sânziene bănățene” (Giarmata)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "18:50",
+          "n": "Ansamblul „Ghiocelul” (Giroc)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "20:00",
+          "n": "Ansamblul „Cununa Timișului” (Ghiroda)",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-15",
+          "t": "20:15",
+          "n": "Ansamblul „Junii Timișului”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-16",
+          "t": "18:00",
+          "n": "Monokrom",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-16",
+          "t": "19:00",
+          "n": "Pandora",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-16",
+          "t": "20:00",
+          "n": "The Bandits",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-18",
+          "t": "17:00",
+          "n": "TVR 70",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-18",
+          "t": "17:00",
+          "n": "GENIUS",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "17:00",
+          "n": "Giroc Team Spirit",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "17:00",
+          "n": "Clarinet Camerata",
+          "v": 0,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "17:15",
+          "n": "Anne",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "17:30",
+          "n": "Sergiu Simionese, GMT",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "18:00",
+          "n": "Ana-Maria Moldovan & Raul Nica",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "18:30",
+          "n": "Magnum Team",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-19",
+          "t": "19:30",
+          "n": "Ad Libitum Voices",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-20",
+          "t": "17:00",
+          "n": "Rock for Revolution: Sonatic",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-20",
+          "t": "18:00",
+          "n": "Rock for Revolution: Dincolo de Ziduri",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-20",
+          "t": "19:00",
+          "n": "Rock for Revolution: Robin and The Backstabbers",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-22",
+          "t": "17:00",
+          "n": "Grupul „Artadem”",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-22",
+          "t": "17:10",
+          "n": "Clopoțeii Sfântului Nicolae",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-22",
+          "t": "18:00",
+          "n": "Sosirea lui Moș Crăciun",
+          "v": 1,
+          "k": "kids"
+        },
+        {
+          "d": "2026-12-22",
+          "t": "18:30",
+          "n": "Spectacolul „Spărgătorul de nuci”",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-26",
+          "t": "17:00",
+          "n": "Corul orașului Kikinda",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-26",
+          "t": "17:30",
+          "n": "Ansamblul „Luceafărul” Vârșet",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-26",
+          "t": "18:00",
+          "n": "Zoran Demian",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-26",
+          "t": "18:30",
+          "n": "Lia Burg",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-26",
+          "t": "19:00",
+          "n": "Ana Kui & Band",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-27",
+          "t": "17:00",
+          "n": "Antonia Rădulescu",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-27",
+          "t": "17:15",
+          "n": "Ramona Orășanu",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-27",
+          "t": "17:30",
+          "n": "Csasar Timeea",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-27",
+          "t": "17:45",
+          "n": "Oana M",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-27",
+          "t": "18:00",
+          "n": "Andreea & Dragoș Moldovan",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-27",
+          "t": "18:35",
+          "n": "Momento",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-27",
+          "t": "19:30",
+          "n": "Sandro Machado",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-29",
+          "t": "17:00",
+          "n": "Amyan",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-29",
+          "t": "17:15",
+          "n": "Chiupilă Laurențiu",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-29",
+          "t": "17:30",
+          "n": "Silvia Stoiana",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-29",
+          "t": "17:45",
+          "n": "Iulia Mazilu & Alexandra Cristescu",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-29",
+          "t": "18:00",
+          "n": "Peregrinii",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-29",
+          "t": "19:00",
+          "n": "Maryliss",
+          "v": 1,
+          "k": "concert",
+          "p": false
+        },
+        {
+          "d": "2026-12-29",
+          "t": "20:00",
+          "n": "Ravi Hazzard",
+          "v": 1,
+          "k": "concert"
+        }
+      ],
+      "program": "https://visit-timisoara.com/ro/campaigns/targul-de-craciun-2026/program/"
     },
     {
       "id": "iulius-craciun-2026",

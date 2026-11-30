@@ -401,7 +401,7 @@ async function main() {
   }
   // Programul scenelor de la festivaluri (Târgul de Crăciun, JAZZx, Plai…), din festivals.json (ținut de mână):
   // fiecare moment apare în Program, în ziua lui, cu locul festivalului ca „loc”.
-  type FestItem = { d: string; t?: string; n: string; k?: Kind; v?: number; x?: string };
+  type FestItem = { d: string; t?: string; n: string; k?: Kind; v?: number; x?: string; p?: boolean };
   type Fest = { id: string; n: string; web?: string; program?: string; venues: { n: string; la: number; lo: number }[]; prog?: FestItem[] };
   const festFile = new URL('../festivals.json', import.meta.url);
   const readJson = <T,>(file: URL, key: string): T[] => {
@@ -417,6 +417,7 @@ async function main() {
     for (const it of Array.isArray(f.prog) ? f.prog : []) {
       if (!okDay(it)) { console.log(`::warning title=Program::moment greșit în festivals.json (${f.id}): ${JSON.stringify(it).slice(0, 150)}`); continue; }
       if (it.d < today || it.d > horizon) continue;
+      if (it.p === false) continue; // doar în cardul festivalului („Azi pe scenă”), nu și în Program
       const vi = it.v ?? 0;
       const venue = f.venues[vi] ?? f.venues[0];
       if (!venue) continue;
