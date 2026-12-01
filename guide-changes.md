@@ -1,12 +1,14 @@
-# Schimbări în ghid — 2026-11-30
+# Schimbări în ghid — 2026-12-01
 
-Locuri: 2049 → 2049. Apărute 0 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 26.
+Locuri: 2049 → 2052. Apărute 3 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 26.
 
 ## Redenumite
 - nimic
 
 ## Au apărut
-- nimic
+- MINA Timișoara – Museum of Immersive New Art (museum) — Iulius Town, parcarea de lângă United Business Center 0 (spre Bulevardul Antenei) · https://www.openstreetmap.org/?mlat=45.76507&mlon=21.23037#map=19/45.76507/21.23037
+- LANGOSI.RO (fast_food) — Strada Coriolan Brediceanu 6A · https://www.openstreetmap.org/?mlat=45.75671&mlon=21.2228#map=19/45.75671/21.2228
+- LANGOSI.RO (fast_food) — Piața Badea Cârțan 3 · https://www.openstreetmap.org/?mlat=45.7615&mlon=21.24869#map=19/45.7615/21.24869
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
 - nimic
