@@ -11,6 +11,7 @@
  *   v loc (cheia din VENUES) · t titlu · s început, ora Timișoarei „2026-11-08T18:00” (fără oră: doar data;
  *   lipsă: expoziție în desfășurare) · k fel (opera | theatre | concert | kids | film | exhibition | tour)
  *   · u pagina evenimentului · b bilete · x notă scurtă (sala, limba, „bilete epuizate”) · a autor/serie
+ *   · e ultima zi (expozițiile, „2027-04-11”)
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import tls from 'node:tls';
@@ -18,7 +19,7 @@ import https from 'node:https';
 import { X509Certificate } from 'node:crypto';
 
 type Kind = 'opera' | 'theatre' | 'concert' | 'kids' | 'film' | 'exhibition' | 'tour' | 'sport';
-export interface Ev { v: string; t: string; s?: string; k: Kind; u?: string; b?: string; x?: string; a?: string }
+export interface Ev { v: string; t: string; s?: string; k: Kind; u?: string; b?: string; x?: string; a?: string; e?: string }
 
 /** Locurile: numele afișat, coordonatele și un model după care le găsim printre locurile din ghid. */
 export const VENUES: Record<string, { n: string; la: number; lo: number; match: string; web: string; r?: number }> = {
@@ -30,7 +31,8 @@ export const VENUES: Record<string, { n: string; la: number; lo: number; match: 
   fila: { n: 'Filarmonica Banatul', la: 45.75055, lo: 21.22627, match: 'filarmonica', web: 'https://filarmonicabanatul.ro/evenimente/' },
   fitt: { n: 'Casa Tineretului (FITT)', la: 45.74098, lo: 21.2402, match: 'casa tineretului|fitt', web: 'https://fitt.iabilet.ro/' },
   // Doar legătura „Programul” (site-urile nu pot fi citite automat — vezi mai jos).
-  mnart: { n: 'Muzeul Național de Artă', la: 45.75735, lo: 21.22929, match: 'muzeul de art', web: 'https://www.muzeuldeartatm.ro/' },
+  mnart: { n: 'Muzeul Național de Artă', la: 45.75735, lo: 21.22929, match: 'muzeul (na[țţt]ional )?de art', web: 'https://mnart.museum/' },
+  mina: { n: 'MINA Timișoara (artă imersivă)', la: 45.76669, lo: 21.22878, match: '^mina\\b|immersive new art', web: 'https://www.minamuseum.com/en/mina-tm-en' },
   mnab: { n: 'Muzeul Național al Banatului', la: 45.75706, lo: 21.23258, match: 'muzeul na[țţt]ional al banatului', web: 'https://mnab.ro/exhibition/' },
   ctimis: { n: 'Cinema Timiș', la: 45.75152, lo: 21.22551, match: 'cinema timi', web: 'https://cinema-timisoara.ro/' },
   cstudio: { n: 'Cinema Studio', la: 45.75235, lo: 21.22601, match: 'cinema studio', web: 'https://cinema-timisoara.ro/' },
@@ -428,6 +430,20 @@ async function main() {
     }
   }
   report.push(`Festivaluri: ${festCount}`);
+  // Expozițiile (ținute de mână în exhibitions.json): în desfășurare = fără „s”, cu „e” = ultima zi;
+  // cele care încep în următoarele zile apar în Program în ziua deschiderii.
+  type Exh = { v: string; t: string; from: string; to?: string; u?: string; b?: string; x?: string };
+  const day = (x: unknown) => /^\d{4}-\d{2}-\d{2}$/.test(String(x));
+  let exhCount = 0;
+  for (const x of readJson<Exh>(new URL('../exhibitions.json', import.meta.url), 'items')) {
+    if (!x || typeof x.t !== 'string' || !VENUES[x.v] || !day(x.from) || (x.to !== undefined && !day(x.to))) {
+      console.log(`::warning title=Program::expoziție greșită în exhibitions.json: ${JSON.stringify(x).slice(0, 150)}`); continue;
+    }
+    if ((x.to && x.to < today) || x.from > horizon) continue;
+    all.push({ v: x.v, t: x.t, ...(x.from > today ? { s: x.from } : {}), k: 'exhibition', u: x.u ?? VENUES[x.v].web, b: x.b, x: x.x, ...(x.to ? { e: x.to } : {}) });
+    exhCount++;
+  }
+  report.push(`Expoziții: ${exhCount}`);
   // Meciurile de acasă și cursele: listă separată „sport” (versiunile vechi ale aplicației n-o citesc).
   const sportFile = new URL('../sport.json', import.meta.url);
   const sportIn: SportItem[] = readJson<SportItem>(sportFile, 'items').filter((it) => {

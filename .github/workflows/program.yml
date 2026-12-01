@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/**', '.github/workflows/program.yml', 'festivals.json', 'sport.json']
+    paths: ['scripts/**', '.github/workflows/program.yml', 'festivals.json', 'sport.json', 'exhibitions.json']
 
 permissions:
   contents: write

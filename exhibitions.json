@@ -1,0 +1,21 @@
+{
+  "_": "Expoziții ținute de mână, din surse oficiale. v = cheia locului din VENUES (scripts/build-events.ts), from/to = prima/ultima zi.",
+  "items": [
+    {
+      "v": "mnart",
+      "t": "Giorgio de Chirico: Sensul Spațiului Urban. Pittura metafisica",
+      "from": "2026-11-27",
+      "to": "2027-04-11",
+      "u": "https://mnart.museum/",
+      "x": "~50 de opere, pentru prima dată în România"
+    },
+    {
+      "v": "mina",
+      "t": "Spectacole imersive: Pinocchio (nou), Egiptul Antic, Zeii Olimpului, Monet, Van Gogh",
+      "from": "2026-11-29",
+      "u": "https://www.minamuseum.com/en/mina-tm-en",
+      "b": "https://timisoara.minamuseum.com/",
+      "x": "Parcarea UBC 0, Iulius Town"
+    }
+  ]
+}
