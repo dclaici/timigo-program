@@ -32,7 +32,7 @@ export const VENUES: Record<string, { n: string; la: number; lo: number; match: 
   fitt: { n: 'Casa Tineretului (FITT)', la: 45.74098, lo: 21.2402, match: 'casa tineretului|fitt', web: 'https://fitt.iabilet.ro/' },
   // Doar legătura „Programul” (site-urile nu pot fi citite automat — vezi mai jos).
   mnart: { n: 'Muzeul Național de Artă', la: 45.75735, lo: 21.22929, match: 'muzeul (na[țţt]ional )?de art', web: 'https://mnart.museum/' },
-  mina: { n: 'MINA Timișoara (artă imersivă)', la: 45.76669, lo: 21.22878, match: '^mina\\b|immersive new art', web: 'https://www.minamuseum.com/en/mina-tm-en' },
+  mina: { n: 'MINA Timișoara (artă imersivă)', la: 45.76507, lo: 21.23037, match: '^mina\\b|immersive new art', web: 'https://www.minamuseum.com/en/mina-tm-en' },
   mnab: { n: 'Muzeul Național al Banatului', la: 45.75706, lo: 21.23258, match: 'muzeul na[țţt]ional al banatului', web: 'https://mnab.ro/exhibition/' },
   ctimis: { n: 'Cinema Timiș', la: 45.75152, lo: 21.22551, match: 'cinema timi', web: 'https://cinema-timisoara.ro/' },
   cstudio: { n: 'Cinema Studio', la: 45.75235, lo: 21.22601, match: 'cinema studio', web: 'https://cinema-timisoara.ro/' },
