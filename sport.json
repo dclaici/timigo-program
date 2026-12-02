@@ -22,7 +22,7 @@
         "lo": 21.24151
       },
       "u": "https://frh.ro/meci.php?id=111520",
-      "x": "ora se anunță"
+      "t": "19:00"
     },
     {
       "d": "2027-03-21",
@@ -34,6 +34,17 @@
       },
       "u": "https://worldsmarathons.com/marathon/timisoara-21k",
       "x": "străzi închise în centru"
+    },
+    {
+      "d": "2026-12-13",
+      "n": "⚽ Poli Timișoara – CSM Slatina (Liga 2, etapa 17)",
+      "venue": {
+        "n": "Stadionul Electrica",
+        "la": 45.76931,
+        "lo": 21.25448
+      },
+      "u": "https://politehnicatimisoara.com/meciuri",
+      "x": "ora: vezi site-ul clubului"
     }
   ]
 }
