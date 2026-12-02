@@ -1,12 +1,12 @@
 # Schimbări în ghid — 2026-12-02
 
-Locuri: 2052 → 2053. Apărute 1 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 27.
+Locuri: 2053 → 2053. Apărute 0 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 27.
 
 ## Redenumite
 - nimic
 
 ## Au apărut
-- Clinica Dr. Pescariu Sorin (doctors) — Strada Frederic Chopin 69 · https://www.openstreetmap.org/?mlat=45.75753&mlon=21.26384#map=19/45.75753/21.26384
+- nimic
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
 - nimic
