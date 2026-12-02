@@ -1,14 +1,12 @@
-# Schimbări în ghid — 2026-12-01
+# Schimbări în ghid — 2026-12-02
 
-Locuri: 2049 → 2052. Apărute 3 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 26.
+Locuri: 2052 → 2053. Apărute 1 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 27.
 
 ## Redenumite
 - nimic
 
 ## Au apărut
-- MINA Timișoara – Museum of Immersive New Art (museum) — Iulius Town, parcarea de lângă United Business Center 0 (spre Bulevardul Antenei) · https://www.openstreetmap.org/?mlat=45.76507&mlon=21.23037#map=19/45.76507/21.23037
-- LANGOSI.RO (fast_food) — Strada Coriolan Brediceanu 6A · https://www.openstreetmap.org/?mlat=45.75671&mlon=21.2228#map=19/45.75671/21.2228
-- LANGOSI.RO (fast_food) — Piața Badea Cârțan 3 · https://www.openstreetmap.org/?mlat=45.7615&mlon=21.24869#map=19/45.7615/21.24869
+- Clinica Dr. Pescariu Sorin (doctors) — Strada Frederic Chopin 69 · https://www.openstreetmap.org/?mlat=45.75753&mlon=21.26384#map=19/45.75753/21.26384
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
 - nimic
@@ -24,6 +22,7 @@ Locuri: 2049 → 2052. Apărute 3 · dispărute 0 · redenumite 0 · schimbate 0
 - Aquapic: https://www.watermuseums.net/museum/aquatim-industrial-water-treatment-plant-timisoara-romania/ (404)
 - Colecție Muzeală: http://recomespar.ro/ (domeniul nu mai există)
 - Muzeul Consumatorului Comunist: https://www.timisoara-info.ro/ro/cultura/muzee/363-muzeul-consumatorului-comunist-.html (404)
+- British International School of Timișoara: https://britishschool-timisoara.ro/en/ (404)
 - 3F: http://3f.com.ro (domeniul nu mai există)
 - BIOfresh: https://biofreshtm.ro/ (domeniul nu mai există)
 - Granular: https://www.granular.ro/ (domeniul nu mai există)
@@ -41,5 +40,4 @@ Locuri: 2049 → 2052. Apărute 3 · dispărute 0 · redenumite 0 · schimbate 0
 - Alpha Bank: https://www.alphabank.ro/ (domeniul nu mai există)
 - Alpha Bank: https://www.alphabank.ro/ (domeniul nu mai există)
 - Nova Tim: http://www.novatim.ro/ (domeniul nu mai există)
-- DHP Gym: https://dhpgym.ro (domeniul nu mai există)
-- … și încă 1
+- … și încă 2
