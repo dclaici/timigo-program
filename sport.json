@@ -44,7 +44,29 @@
         "lo": 21.25448
       },
       "u": "https://politehnicatimisoara.com/meciuri",
-      "x": "ora: vezi site-ul clubului"
+      "t": "11:00"
+    },
+    {
+      "d": "2027-02-20",
+      "t": "11:00",
+      "n": "⚽ Poli Timișoara – Metaloglobus (Liga 2, etapa 18)",
+      "venue": {
+        "n": "Stadionul Electrica",
+        "la": 45.76931,
+        "lo": 21.25448
+      },
+      "u": "https://politehnicatimisoara.com/meciuri"
+    },
+    {
+      "d": "2027-03-06",
+      "t": "11:00",
+      "n": "⚽ Poli Timișoara – CS Dinamo București (Liga 2, etapa 20)",
+      "venue": {
+        "n": "Stadionul Electrica",
+        "la": 45.76931,
+        "lo": 21.25448
+      },
+      "u": "https://politehnicatimisoara.com/meciuri"
     }
   ]
 }
