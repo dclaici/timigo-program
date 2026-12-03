@@ -1001,6 +1001,22 @@
       "program": "https://visit-timisoara.com/ro/campaigns/targul-de-craciun-2026/program/"
     },
     {
+      "id": "patinoar-parcul-central-2026",
+      "icon": "⛸️",
+      "n": "Patinoarul din Parcul Central",
+      "en": "Central Park ice rink",
+      "from": "2026-11-28",
+      "to": "2027-01-07",
+      "web": "https://visit-timisoara.com/campaigns/timisoara-christmas-market-2026/",
+      "venues": [
+        {
+          "n": "Parcul Central, Aleea Personalităților (circuit de 80 m · L–J 12–21, V–D 11–22 · 40 lei)",
+          "la": 45.75115,
+          "lo": 21.22339
+        }
+      ]
+    },
+    {
       "id": "iulius-craciun-2026",
       "icon": "⛸️",
       "n": "Crăciun la Iulius Town",
