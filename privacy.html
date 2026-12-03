@@ -11,41 +11,163 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,
 main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
 h1{font-size:1.6em;line-height:1.25;margin:.2em 0 .3em}
 h2{font-size:1.25em;margin-top:2em;padding-top:1em;border-top:1px solid var(--line)}
+h3{font-size:1.05em;margin:1.6em 0 .4em}
 em{color:var(--muted)}
 a{color:var(--accent);word-break:break-word}
 li{margin:.5em 0}
+code{font-size:.92em;word-break:break-word}
 .brand{color:var(--accent);font-weight:700;letter-spacing:.2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93em;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td:first-child{min-width:9.5em}
+.langs{display:flex;gap:8px;margin:14px 0 4px}
+.langs button{font:inherit;font-weight:600;padding:8px 16px;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.js section[hidden]{display:none}
 </style>
 </head>
 <body><main>
 <div class="brand">timiGO</div>
-<h1>timiGO — Politica de confidențialitate / Privacy policy</h1>
-<p><em>Ultima actualizare / Last updated: 21 noiembrie 2026</em></p>
-<h2>Română</h2>
-<p><strong>timiGO</strong> este o aplicație gratuită pentru transportul public și ghidul orașului Timișoara, publicată de Dorin Claici (persoană fizică).</p>
-<p><strong>Pe scurt: aplicația nu colectează și nu păstrează date personale.</strong> Nu există conturi, reclame, analiză de comportament sau urmărire.</p>
+<div class="langs" role="group" aria-label="Limba / Language">
+<button type="button" data-l="ro" aria-pressed="false">Română</button>
+<button type="button" data-l="en" aria-pressed="false">English</button>
+</div>
+<section id="ro" lang="ro">
+<h1>Politica de confidențialitate</h1>
+<p><em>Ultima actualizare: 3 decembrie 2026</em></p>
+<p><strong>timiGO</strong> este o aplicație gratuită pentru transportul public și ghidul orașului Timișoara (iPhone, Android și Apple Watch), publicată de Dorin Claici (persoană fizică).</p>
+
+<h3>Pe scurt</h3>
 <ul>
-<li><strong>Locația.</strong> Dacă îți dai acordul, locația telefonului e folosită <strong>doar pe telefon</strong>: pentru stațiile din apropiere, pentru traseu și pentru navigarea pas cu pas (inclusiv în fundal, pe durata unei călătorii pornite de tine, și pe Apple Watch). Locația nu este trimisă către noi și nu este păstrată de noi.</li>
-<li><strong>Căutare și trasee.</strong> Când cauți o adresă care nu e în indexul din aplicație, textul căutării și zona aproximativă (rotunjită la circa 1 km) sunt trimise serviciului public Photon (Komoot); ca rezervă, adresa poate fi căutată și prin serviciul de geocodare al telefonului (Apple sau Google). Când un traseu pe jos sau cu bicicleta nu poate fi calculat pe telefon, punctele de plecare și sosire sunt trimise serviciului public de rutare FOSSGIS (OSRM). Aceste servicii primesc cererea doar ca s-o proceseze; timiGO nu le trimite niciun identificator al tău.</li>
-<li><strong>Hărțile</strong> sunt afișate de Google Maps. Componenta Google Maps din aplicație poate trimite către Google date tehnice (diagnostic, performanță, utilizarea hărții, un identificator al dispozitivului), conform <a href="https://policies.google.com/privacy">politicii de confidențialitate Google</a>. timiGO nu primește aceste date.</li>
-<li><strong>Vehiculele în timp real</strong> sunt citite de la serverul nostru intermediar (Cloudflare), care preia pozițiile autobuzelor și tramvaielor de la STPT. Cererea nu conține locația ta și nu este păstrată.</li>
-<li><strong>Orarul oficial</strong> (GTFS, publicat de SMTT) este descărcat zilnic de pe smtt.ro sau din copia publică Mobility Database. <strong>Programul cultural</strong>, <strong>ghidul orașului</strong> și setările aplicației sunt descărcate de pe GitHub (github.com/dclaici/timigo-program), ca orice fișier public. Aceste cereri nu conțin date despre tine.</li>
-<li><strong>Preferințele</strong> (limba, stațiile favorite, ultimele căutări) sunt păstrate <strong>doar pe telefonul tău</strong> și dispar dacă ștergi aplicația.</li>
-<li><strong>Copii.</strong> Aplicația nu se adresează în mod special copiilor și nu colectează date despre ei.</li>
+<li>Nu există conturi, reclame, analiză de comportament, raportare de erori sau notificări trimise de pe un server. Aplicația nu creează și nu trimite niciun identificator al tău sau al telefonului.</li>
+<li>Noi (autorul) <strong>nu primim și nu păstrăm</strong> locația ta, căutările tale sau traseele tale. Orarul, traseele, ghidul și cele mai multe căutări sunt calculate pe telefon.</li>
+<li>Ca să funcționeze, aplicația cere totuși date de la câteva servicii de pe internet, iar <strong>câteva lucruri pleacă de pe telefon către alții</strong>: textul pe care îl cauți în planificator, uneori puncte de pe hartă, și datele tehnice pe care le trimite componenta Google Maps. Toate sunt enumerate în tabelul de mai jos.</li>
+<li><strong>Adresa IP.</strong> Orice server contactat de aplicație îți vede, inevitabil, adresa IP și câteva date tehnice ale cererii (numele și versiunea aplicației sau ale bibliotecii de rețea a sistemului; pe iPhone și limba telefonului). Așa funcționează internetul; aplicația nu adaugă nimic peste acestea, în afară de ce scrie în tabel.</li>
 </ul>
-<p>Întrebări: deschide o problemă la <a href="https://github.com/dclaici/timigo-program/issues">https://github.com/dclaici/timigo-program/issues</a></p>
-<h2>English</h2>
-<p><strong>timiGO</strong> is a free public transport and city guide app for Timișoara, Romania, published by Dorin Claici (individual).</p>
-<p><strong>In short: the app does not collect or store personal data.</strong> There are no accounts, ads, analytics or tracking.</p>
+
+<h3>Ce iese de pe telefon</h3>
+<div class="scroll"><table>
+<tr><th>Serviciu</th><th>Ce se trimite</th><th>Când și de ce</th></tr>
+<tr><td><strong>Google Maps</strong> (Google)<br>domenii Google<br><a href="https://policies.google.com/privacy">politica Google</a></td><td>Zona de hartă la care te uiți (ca să primească imaginile hărții), cheia și identificatorul aplicației și date tehnice culese de componenta Google (diagnostic, performanță, utilizarea hărții, un identificator al dispozitivului). Punctul albastru cu poziția ta e desenat de aplicație, nu de Google; dacă harta e centrată pe tine, Google poate deduce zona.</td><td>De fiecare dată când pe ecran e o hartă, pe iPhone și pe Android. timiGO nu primește aceste date și nu controlează ce culege componenta.</td></tr>
+<tr><td><strong>Intermediarul timiGO pentru vehicule</strong><br><code>timigo-live.dclaici.workers.dev</code> (găzduit la Cloudflare)<br><a href="https://www.cloudflare.com/privacypolicy/">politica Cloudflare</a></td><td>O cerere simplă, fără niciun parametru: nici locația ta, nici linia, nici stația. Răspunsul e aceeași listă cu toate vehiculele STPT, pentru toată lumea.</td><td>Cam la 15 secunde cât e deschisă o hartă cu vehicule; pe durata unui traseu pornit, și cu ecranul stins. Programul nostru de pe intermediar nu citește și nu păstrează nimic despre cerere. Cloudflare, ca găzduitor, prelucrează adresa IP și are propriile jurnale tehnice și statistici.</td></tr>
+<tr><td><strong>GitHub</strong><br><code>raw.githubusercontent.com</code><br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">politica GitHub</a></td><td>Nimic despre tine: descărcarea unor fișiere publice (setările aplicației, programul cultural, festivalurile, ghidul orașului) din <a href="https://github.com/dclaici/timigo-program">github.com/dclaici/timigo-program</a>.</td><td>La pornirea aplicației și la deschiderea ghidului. Fișierul de setări ne permite să oprim vehiculele live sau să schimbăm adresa intermediarului fără o versiune nouă.</td></tr>
+<tr><td><strong>SMTT</strong><br><code>smtt.ro</code><br>rezervă: <strong>Mobility Database</strong>, <code>files.mobilitydatabase.org</code></td><td>Nimic despre tine: descărcarea orarului oficial (fișier GTFS public).</td><td>La prima pornire, apoi cel mult o dată pe zi. Copia din Mobility Database e folosită doar dacă smtt.ro nu răspunde.</td></tr>
+<tr><td><strong>Photon</strong> (Komoot)<br><code>photon.komoot.io</code><br><a href="https://www.komoot.com/privacy">politica Komoot</a></td><td>Textul pe care îl scrii în câmpurile „De la” / „Până la”, de la a treia literă, trimis în timp ce scrii (după o scurtă pauză). Împreună cu el: poziția ta <strong>rotunjită la circa 1 km</strong> (sau centrul orașului, dacă nu ai dat acces la locație), folosită doar pentru ordonarea rezultatelor.</td><td>La căutarea de adrese și locuri din planificatorul de trasee, Din versiunea 1.0.18, doar când indexul de pe telefon nu găsește destule rezultate (înainte, în paralel cu el). Căutarea din Ghid și căutarea de stații se fac doar pe telefon.</td></tr>
+<tr><td><strong>FOSSGIS</strong> (rutare OSRM)<br><code>routing.openstreetmap.de</code><br><a href="https://www.fossgis.de/datenschutzerklärung">politica FOSSGIS</a></td><td>Coordonatele celor două capete ale unui drum pe jos. Unul dintre ele poate fi <strong>poziția ta exactă</strong> (când pleci din „locația mea” sau când traseul se recalculează din mers).</td><td>Doar când drumul nu poate fi calculat pe telefon, adică atunci când un capăt e în afara rețelei de străzi din aplicație (în afara orașului). În oraș, drumurile pe jos și cu bicicleta se calculează pe telefon. FOSSGIS spune că păstrează fiecare cerere în jurnalul serverului.</td></tr>
+<tr><td><strong>Serviciul de adrese al telefonului</strong><br>Apple (iPhone) sau Google (Android)<br><a href="https://www.apple.com/legal/privacy/">politica Apple</a>, <a href="https://policies.google.com/privacy">politica Google</a></td><td>Coordonatele unui punct ales de tine pe hartă, ca să-i aflăm adresa. Rar, textul unei adrese căutate.</td><td>Când ții apăsat pe hartă sau folosești „Alege pe hartă”. Textul: doar ca rezervă, când Photon nu răspunde, indexul de pe telefon n-a găsit nimic și textul arată a adresă.</td></tr>
+<tr><td><strong>Apple Maps</strong> (doar pe Apple Watch)<br><a href="https://www.apple.com/legal/privacy/">politica Apple</a></td><td>Zona de hartă afișată pe ceas.</td><td>Cât timp aplicația de pe ceas arată harta unui traseu pornit.</td></tr>
+</table></div>
+<p>Dacă te uiți în „Raportul de confidențialitate al aplicațiilor” din iOS, domeniile de mai sus sunt cele pe care ar trebui să le vezi. Dacă vezi altul, te rugăm să ne scrii: îl tratăm ca pe o eroare a acestei pagini.</p>
+
+<h3>Locația</h3>
 <ul>
-<li><strong>Location.</strong> If you allow it, your phone's location is used <strong>on the device only</strong>: to show nearby stops, plan routes and give turn-by-turn guidance (including in the background during a trip you started, and on Apple Watch). It is never sent to us or stored by us.</li>
-<li><strong>Search and routing.</strong> When you search for an address that is not in the app's built-in index, the search text and your approximate area (rounded to about 1 km) are sent to the public Photon service (Komoot); as a fallback, the address may also be looked up through the phone's geocoding service (Apple or Google). When a walking or cycling route cannot be computed on the device, the start and end points are sent to the public FOSSGIS routing service (OSRM). These services receive the request only to answer it; timiGO sends no identifier of yours.</li>
-<li><strong>Maps</strong> are shown by Google Maps. The Google Maps component in the app may send technical data to Google (diagnostics, performance, map usage, a device identifier), under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. timiGO does not receive this data.</li>
-<li><strong>Real-time vehicles</strong> are read from our relay server (Cloudflare), which gets bus and tram positions from STPT. The request does not contain your location and is not stored.</li>
-<li><strong>The official timetable</strong> (GTFS, published by SMTT) is downloaded daily from smtt.ro or the public Mobility Database mirror. <strong>The cultural programme</strong>, <strong>the city guide</strong> and app settings are downloaded from GitHub (github.com/dclaici/timigo-program), like any public file. These requests contain no data about you.</li>
-<li><strong>Preferences</strong> (language, favourite stops, recent searches) stay <strong>on your phone only</strong> and are removed if you delete the app.</li>
-<li><strong>Children.</strong> The app is not directed at children and collects no data about them.</li>
+<li>Aplicația cere acces la locație „în timpul utilizării”. Nu cere accesul „întotdeauna”. Poți folosi aplicația și fără locație.</li>
+<li>Locația e folosită <strong>pe telefon</strong>: pentru stațiile din apropiere, pentru plecarea din locul în care ești și pentru ghidarea pas cu pas. Părăsește telefonul doar în cazurile din tabel (Photon: rotunjită la circa 1 km; FOSSGIS: exactă, doar în afara orașului).</li>
+<li><strong>În fundal</strong>, locația e citită doar pe durata unui traseu pe care l-ai pornit tu, ca să-ți spună ce stație urmează și când să cobori. Pe iPhone apare indicatorul albastru de locație; pe Android, o notificare permanentă „timiGO · traseu activ”. Se oprește când traseul se termină sau îl oprești.</li>
+<li><strong>„Localizare precisă”</strong> (în Profil) schimbă doar cât de des citește telefonul poziția în timpul unui traseu. Nu trimite nimic în plus nicăieri.</li>
+<li>Pe Android, poziția e calculată de serviciile de localizare ale telefonului (Google Play), după setările telefonului tău.</li>
+<li><strong>Apple Watch.</strong> Traseul pornit e trimis de pe iPhone pe ceasul tău prin legătura Apple dintre cele două dispozitive. Ceasul își folosește propria locație, pe ceas, ca să-ți arate unde ești pe traseu.</li>
 </ul>
-<p>Questions: open an issue at <a href="https://github.com/dclaici/timigo-program/issues">https://github.com/dclaici/timigo-program/issues</a></p>
+
+<h3>Notificări</h3>
+<p>Alertele de traseu („cobori la următoarea”) și textul de pe ecranul blocat (Live Activity) sunt create <strong>pe telefon</strong>. Aplicația nu folosește notificări trimise de pe un server și nu înregistrează telefonul la niciun serviciu de notificări.</p>
+
+<h3>Ce rămâne pe telefon</h3>
+<p>Limba aleasă, aspectul, stațiile favorite, ultimele căutări de traseu (cu punctele de plecare și sosire), traseul în curs, setarea „Localizare precisă” și copiile descărcate ale orarului, ghidului și programului cultural sunt păstrate doar în aplicație, pe telefonul tău, și dispar când ștergi aplicația. Noi nu avem acces la ele. Dacă ai pornită copia de siguranță a telefonului (iCloud sau Google), aceste date pot fi incluse în ea, în contul tău.</p>
+
+<h3>Linkuri către alte site-uri și aplicații</h3>
+<p>Butoanele „Site”, „Meniu”, „Bilete”, „Program”, „Wikipedia”, „Recenzii” și „Sună” deschid browserul, Google Maps sau telefonul. „Recenzii” deschide o căutare Google Maps cu numele și adresa locului. Din acel moment se aplică politica site-ului sau a aplicației respective. Aplicația nu vinde bilete și nu prelucrează plăți.</p>
+
+<h3>Ce nu face aplicația</h3>
+<p>Nu cere acces la contacte, fotografii, cameră, microfon, Bluetooth sau date de sănătate și mișcare. Nu folosește identificatorul de publicitate. Nu conține componente de analiză, de publicitate sau de raportare a erorilor.</p>
+<p>Un singur lucru nu e disponibil publicului: un mod intern de editare, protejat cu un cod, din care echipa poate semnala că un loc din ghid s-a închis. Semnalarea e o notă anonimă trimisă la OpenStreetMap (<code>api.openstreetmap.org</code>, <a href="https://osmfoundation.org/wiki/Privacy_Policy">politica OSMF</a>) cu numele și coordonatele locului, nu ale persoanei.</p>
+
+<h3>Drepturile tale</h3>
+<p>Pentru că nu avem conturi și nu păstrăm date despre tine, nu avem ce să-ți arătăm, să corectăm sau să ștergem. Pentru datele ajunse la serviciile din tabel, se aplică politicile lor, la linkurile de mai sus. Accesul la locație și notificările se pot opri oricând din setările telefonului.</p>
+
+<h3>Copii</h3>
+<p>Aplicația nu se adresează în mod special copiilor și nu colectează date despre ei.</p>
+
+<h3>Modificări și întrebări</h3>
+<p>Toate versiunile acestei pagini se văd în istoricul public al depozitului <a href="https://github.com/dclaici/timigo-program/commits/main/privacy.html">github.com/dclaici/timigo-program</a>. Întrebări sau ceva ce nu se potrivește cu ce vezi pe telefon: deschide o problemă la <a href="https://github.com/dclaici/timigo-program/issues">https://github.com/dclaici/timigo-program/issues</a></p>
+
+</section>
+<section id="en" lang="en">
+<h1>Privacy policy</h1>
+<p><em>Last updated: 3 December 2026</em></p>
+<p><strong>timiGO</strong> is a free public transport and city guide app for Timișoara, Romania (iPhone, Android and Apple Watch), published by Dorin Claici (individual).</p>
+
+<h3>In short</h3>
+<ul>
+<li>There are no accounts, ads, analytics, crash reporting or server-sent notifications. The app does not create or send any identifier for you or your phone.</li>
+<li>We (the author) <strong>do not receive or store</strong> your location, your searches or your trips. The timetable, routes, guide and most searches are computed on your phone.</li>
+<li>To work, the app still fetches data from a few internet services, and <strong>a few things do leave your phone for third parties</strong>: the text you search for in the planner, sometimes points on the map, and the technical data sent by the Google Maps component. All of them are listed in the table below.</li>
+<li><strong>IP address.</strong> Every server the app contacts inevitably sees your IP address and some technical request details (the name and version of the app or of the system's networking library; on iPhone also the phone's language). That is how the internet works; the app adds nothing on top except what the table says.</li>
+</ul>
+
+<h3>What leaves your phone</h3>
+<div class="scroll"><table>
+<tr><th>Service</th><th>What is sent</th><th>When and why</th></tr>
+<tr><td><strong>Google Maps</strong> (Google)<br>Google domains<br><a href="https://policies.google.com/privacy">Google's policy</a></td><td>The map area you are looking at (to receive the map imagery), the app's key and identifier, and technical data gathered by Google's component (diagnostics, performance, map usage, a device identifier). The blue dot showing your position is drawn by the app, not by Google; if the map is centred on you, Google can infer the area.</td><td>Whenever a map is on screen, on iPhone and Android. timiGO does not receive this data and does not control what the component gathers.</td></tr>
+<tr><td><strong>timiGO vehicle relay</strong><br><code>timigo-live.dclaici.workers.dev</code> (hosted on Cloudflare)<br><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's policy</a></td><td>A plain request with no parameters: not your location, not a line, not a stop. The reply is the same list of all STPT vehicles for everyone.</td><td>About every 15 seconds while a map with vehicles is open; during a trip you started, also with the screen off. Our program on the relay does not read or keep anything about the request. Cloudflare, as the host, processes the IP address and has its own technical logs and statistics.</td></tr>
+<tr><td><strong>GitHub</strong><br><code>raw.githubusercontent.com</code><br><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's policy</a></td><td>Nothing about you: download of public files (app settings, cultural programme, festivals, city guide) from <a href="https://github.com/dclaici/timigo-program">github.com/dclaici/timigo-program</a>.</td><td>When the app starts and when the guide opens. The settings file lets us switch off live vehicles or change the relay's address without a new app version.</td></tr>
+<tr><td><strong>SMTT</strong><br><code>smtt.ro</code><br>fallback: <strong>Mobility Database</strong>, <code>files.mobilitydatabase.org</code></td><td>Nothing about you: download of the official timetable (a public GTFS file).</td><td>On first start, then at most once a day. The Mobility Database copy is used only if smtt.ro does not respond.</td></tr>
+<tr><td><strong>Photon</strong> (Komoot)<br><code>photon.komoot.io</code><br><a href="https://www.komoot.com/privacy">Komoot's policy</a></td><td>The text you type in the “From” / “To” fields, from the third letter on, sent as you type (after a short pause). With it: your position <strong>rounded to about 1 km</strong> (or the city centre if you have not allowed location), used only to order the results.</td><td>During address and place search in the route planner. From version 1.0.18, only when the on-device index does not find enough results (before that, alongside it). Search in the Guide and stop search happen on the phone only.</td></tr>
+<tr><td><strong>FOSSGIS</strong> (OSRM routing)<br><code>routing.openstreetmap.de</code><br><a href="https://www.fossgis.de/datenschutzerklärung">FOSSGIS's policy</a></td><td>The coordinates of the two ends of a walking path. One of them can be <strong>your exact position</strong> (when you start from “my location”, or when the route is recalculated on the move).</td><td>Only when the path cannot be computed on the phone, that is when one end lies outside the street network built into the app (outside the city). Inside the city, walking and cycling paths are computed on the phone. FOSSGIS states that it saves each request in its server log.</td></tr>
+<tr><td><strong>The phone's address service</strong><br>Apple (iPhone) or Google (Android)<br><a href="https://www.apple.com/legal/privacy/">Apple's policy</a>, <a href="https://policies.google.com/privacy">Google's policy</a></td><td>The coordinates of a point you pick on the map, to find its address. Rarely, the text of an address you searched for.</td><td>When you long-press the map or use “Pick on map”. The text: only as a fallback, when Photon does not respond, the on-device index found nothing and the text looks like an address.</td></tr>
+<tr><td><strong>Apple Maps</strong> (Apple Watch only)<br><a href="https://www.apple.com/legal/privacy/">Apple's policy</a></td><td>The map area shown on the watch.</td><td>While the watch app shows the map of a trip you started.</td></tr>
+</table></div>
+<p>If you look at the iOS “App Privacy Report”, the domains above are the ones you should see. If you see another one, please tell us: we treat it as an error in this page.</p>
+
+<h3>Location</h3>
+<ul>
+<li>The app asks for location access “while using the app”. It does not ask for “always” access. You can use the app without location.</li>
+<li>Location is used <strong>on the phone</strong>: for nearby stops, for starting from where you are and for turn-by-turn guidance. It leaves the phone only in the cases in the table (Photon: rounded to about 1 km; FOSSGIS: exact, only outside the city).</li>
+<li><strong>In the background</strong>, location is read only during a trip you started yourself, to tell you the next stop and when to get off. On iPhone the blue location indicator is shown; on Android, a permanent “timiGO · trip active” notification. It stops when the trip ends or you stop it.</li>
+<li><strong>“Precise location”</strong> (in Profile) only changes how often the phone reads your position during a trip. It sends nothing extra anywhere.</li>
+<li>On Android, your position is computed by the phone's location services (Google Play), according to your phone's settings.</li>
+<li><strong>Apple Watch.</strong> The trip you started is sent from the iPhone to your watch over Apple's link between the two devices. The watch uses its own location, on the watch, to show where you are on the route.</li>
+</ul>
+
+<h3>Notifications</h3>
+<p>Trip alerts (“get off at the next stop”) and the lock-screen text (Live Activity) are created <strong>on the phone</strong>. The app does not use server-sent notifications and does not register the phone with any notification service.</p>
+
+<h3>What stays on your phone</h3>
+<p>Your chosen language, appearance, favourite stops, recent route searches (with their start and end points), the trip in progress, the “Precise location” setting and the downloaded copies of the timetable, guide and cultural programme are kept only inside the app, on your phone, and are removed when you delete the app. We have no access to them. If phone backup (iCloud or Google) is on, this data may be included in it, in your own account.</p>
+
+<h3>Links to other sites and apps</h3>
+<p>The “Website”, “Menu”, “Tickets”, “Programme”, “Wikipedia”, “Reviews” and “Call” buttons open the browser, Google Maps or the phone dialler. “Reviews” opens a Google Maps search with the place's name and address. From then on, that site's or app's policy applies. The app does not sell tickets or process payments.</p>
+
+<h3>What the app does not do</h3>
+<p>It does not ask for access to contacts, photos, camera, microphone, Bluetooth or health and motion data. It does not use the advertising identifier. It contains no analytics, advertising or crash-reporting components.</p>
+<p>One thing is not available to the public: an internal editing mode, protected by a code, from which the team can report that a place in the guide has closed. The report is an anonymous note sent to OpenStreetMap (<code>api.openstreetmap.org</code>, <a href="https://osmfoundation.org/wiki/Privacy_Policy">OSMF's policy</a>) with the place's name and coordinates, not the person's.</p>
+
+<h3>Your rights</h3>
+<p>Because there are no accounts and we keep no data about you, we have nothing to show you, correct or delete. For data that reached the services in the table, their policies apply, at the links above. Location access and notifications can be turned off at any time in the phone's settings.</p>
+
+<h3>Children</h3>
+<p>The app is not directed at children and collects no data about them.</p>
+
+<h3>Changes and questions</h3>
+<p>Every version of this page is visible in the public history of the repository <a href="https://github.com/dclaici/timigo-program/commits/main/privacy.html">github.com/dclaici/timigo-program</a>. Questions, or anything that does not match what you see on your phone: open an issue at <a href="https://github.com/dclaici/timigo-program/issues">https://github.com/dclaici/timigo-program/issues</a></p>
+</section>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var q=new URLSearchParams(location.search).get('lang');
+  var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  var l=q||(/^ro\b/i.test(nav)?'ro':'en'); if(l!=='ro')l='en';
+  function show(x){
+    ['ro','en'].forEach(function(k){document.getElementById(k).hidden=(k!==x);});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===x));});
+    document.documentElement.lang=x;
+    document.title=x==='ro'?'timiGO – Politica de confidențialitate':'timiGO – Privacy policy';
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l);});});
+  show(l);
+})();
+</script>
 </main></body>
 </html>
