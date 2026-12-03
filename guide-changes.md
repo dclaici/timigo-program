@@ -1,12 +1,12 @@
-# Schimbări în ghid — 2026-12-02
+# Schimbări în ghid — 2026-12-03
 
-Locuri: 2053 → 2053. Apărute 0 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 27.
+Locuri: 2053 → 2054. Apărute 1 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 27.
 
 ## Redenumite
 - nimic
 
 ## Au apărut
-- nimic
+- Patinoarul din Parcul Central (ice_rink) — Parcul Central, Aleea Personalităților (Târgul de Crăciun) · https://www.openstreetmap.org/?mlat=45.75115&mlon=21.22339#map=19/45.75115/21.22339
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
 - nimic
