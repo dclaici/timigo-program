@@ -17,16 +17,13 @@ jobs:
           for m in re.findall(r'<[^>]*data-(?:date|week|filters|grid|vue-component)[^>]*>',h)[:12]: print('TAG',m[:400])
           R=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO-program/1.0'})).read().decode('utf8','ignore')
           js=R('https://cinema-timisoara.ro/static/webpack_bundles/js/base-5164b46178e14692d2d5.js')
-          for k in ['fetch(','axios','"/api','/program/','date=','week']:
-            for n,mm in enumerate(re.finditer(re.escape(k),js)):
-              if n>=2: break
-              print('CTX',k,js[max(0,mm.start()-200):mm.start()+250].replace('\n',' '))
+          print('APIKEYS',sorted(set(re.findall(r'key:"(get[A-Za-z]+)"',js)))[:80])
+          for m in re.finditer(r'key:"(get(?:Program|Perform|Screen|Event|Film|Movie|Show)[A-Za-z]*)",value:function\([^)]*\)\{(.{0,300})',js): print('API',m.group(1),m.group(2))
           sm=open('out/xsitemap_xml.html',errors='ignore').read()
-          locs=re.findall(r'<loc>([^<]+)',sm); print('NLOC',len(locs))
-          import collections; c=collections.Counter('/'.join(l.split('/')[:4]) for l in locs); print('PAT',c.most_common(15))
-          print('SAMPLE',[l for l in locs if '/filme/' in l][:3],[l for l in locs if 'reprez' in l or 'program' in l][:5])
-          f=[l for l in locs if '/filme/' in l]
-          if f:
-            h2=R(f[-1]); b=re.sub(r'<script.*?</script>|<style.*?</style>','',h2,flags=re.S); t=re.sub(r'<[^>]+>',' ',b); print('FILMTEXT',f[-1],re.sub(r'\s+',' ',t)[:2500])
-            print('FILMLINKS',sorted(set(re.findall(r'href="(/[^"]+)"',h2)))[:60])
+          locs=re.findall(r'<loc>([^<]+)',sm)
+          fut=[l for l in locs if re.search(r'/20\d\d-\d\d-\d\d-\d\d-\d\d/$',l) and l.rstrip('/').split('/')[-1]>='2026-12-04']
+          print('FUT',len(fut),fut[:5])
+          h2=R('https://cinema-timisoara.ro/filme/la-bola-negra/2026-12-04-19-00/')
+          b=re.sub(r'<script.*?</script>|<style.*?</style>','',h2,flags=re.S); t=re.sub(r'<[^>]+>',' ',b); print('SHOW',re.sub(r'\s+',' ',t)[:1800])
+          for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>',h2,re.S): print('LD',re.sub(r'\s+',' ',m)[:1500])
           PY
