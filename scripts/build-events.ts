@@ -380,7 +380,7 @@ async function rugby(): Promise<SportItem[]> {
  * Harta site-ului listează fiecare proiecție (/filme/<film>/<AAAA-LL-ZZ-HH-MM>/); pagina ei are datele
  * standard schema.org (Event: nume, oră, cinematograf). Linkul duce chiar la pagina cu bilete.
  */
-type Film = { v: string; d: string; t?: string; n: string; u?: string; x?: string; b?: string; q?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
+type Film = { v: string; d: string; t?: string; n: string; a?: string; u?: string; x?: string; b?: string; q?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
 async function cinemaSite(): Promise<Film[]> {
   const CIN: Record<string, string> = { victoria: 'cvictoria', timis: 'ctimis', studio: 'cstudio', johnny: 'cjohnny' };
   const sm = await get('https://cinema-timisoara.ro/sitemap.xml');
@@ -413,9 +413,13 @@ async function cinemaSite(): Promise<Film[]> {
     const head = at > 0 ? text.slice(Math.max(0, at - 120), at) : '';
     const label = /Avanpremieră/.test(head) ? 'avanpremieră' : /Premieră/.test(head) ? 'premieră' : undefined;
     const dub = /Dublat în\s*Română/.test(text) || /Dublat în\s*RO\b/.test(text) ? 'dublat în română' : undefined;
+    // Regizorul, țara și anul (din fișa filmului): un rând scurt sub titlu, ca la Operă compozitorul.
+    const meta = text.match(/Regia (.{2,160}?) Țara (.{2,120}?) Anul (\d{4})/);
+    const short = (list: string, n: number) => { const p = list.split(/,\s*/).filter(Boolean); return p.slice(0, n).join(', ') + (p.length > n ? ' …' : ''); };
+    const by = meta ? `${short(meta[1], 2)} · ${short(meta[2], 2)}, ${meta[3]}` : undefined;
     const isEvent = u.includes('/evenimente/');
     const k: Film['k'] = isEvent ? (/stand-?up|comedy/i.test(name) ? 'theatre' : 'concert') : 'film';
-    out.push({ v, d: start[1], t: start[2], n: name, u, b: u, x: [label, dub].filter(Boolean).join(', ') || undefined, ...(talk ? { q: `Urmat de ${talk}` } : {}), k });
+    out.push({ v, d: start[1], t: start[2], n: name, ...(by ? { a: by } : {}), u, b: u, x: [label, dub].filter(Boolean).join(', ') || undefined, ...(talk ? { q: `Urmat de ${talk}` } : {}), k });
   }
   return out;
 }
@@ -511,7 +515,7 @@ async function main() {
     const fk = `${x.v}|${x.d}|${x.t ?? ''}|${x.n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}`;
     if (seenFilm.has(fk)) continue;
     seenFilm.add(fk);
-    all.push({ v: x.v, t: x.n, s: x.t ? `${x.d}T${x.t}` : x.d, k: x.k && ['film', 'concert', 'theatre', 'kids'].includes(x.k) ? x.k : 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: [x.x, x.q].filter(Boolean).join(' · ') || undefined, ...(x.q ? { q: x.q } : {}) });
+    all.push({ v: x.v, t: x.n, ...(typeof x.a === 'string' ? { a: x.a.slice(0, 120) } : {}), s: x.t ? `${x.d}T${x.t}` : x.d, k: x.k && ['film', 'concert', 'theatre', 'kids'].includes(x.k) ? x.k : 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: [x.x, x.q].filter(Boolean).join(' · ') || undefined, ...(x.q ? { q: x.q } : {}) });
     filmCount++;
   }
   report.push(`Filme: ${filmCount}`);
