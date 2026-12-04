@@ -8,10 +8,11 @@ jobs:
           python3 - <<'PY'
           import re,urllib.request
           R=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO/1.0'}),timeout=30).read().decode('utf8','ignore')
-          h=R('https://www.tntm.ro/programul-lunii/edmond-3/')
-          m=re.search(r'class="[^"]*(?:entry-content|tribe-events-single-event-description|post-content)[^"]*"[^>]*>(.{0,3000})',h,re.S)
-          print('TNTMAIN',re.sub(r'\s+',' ',m.group(1))[:2500] if m else 'none')
-          print('TNTLINKS',sorted(set(l for l in re.findall(r'href="(https://www\.tntm\.ro/[^"]+)"',h) if 'edmond' in l.lower() or 'spectacol' in l)))
-          h=R('https://www.tntm.ro/spectacole/actuale/'); 
-          print('ACT',sorted(set(re.findall(r'href="(https://www\.tntm\.ro/[^"]*edmond[^"]*)"',h,re.I))))
+          for ev in ['edmond-3','anna-karenina-12','in-calea-celor-vii-7','zorba-grecul-1']:
+            try:
+              h=R('https://www.tntm.ro/programul-lunii/'+ev+'/'); sp=re.search(r'<h4><a[^>]*href="([^"]+)"',h).group(1)
+              h2=R(sp); m=re.search(r'entry-content[^>]*>(.*?)</article>',h2,re.S)
+              t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' | ',re.sub(r'<script.*?</script>|<style.*?</style>','',m.group(1) if m else h2,flags=re.S)))
+              print('SHOW',sp,re.sub(r'(\| )+','| ',t)[:900])
+            except Exception as e: print('ERR',ev,e)
           PY
