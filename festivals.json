@@ -16,12 +16,12 @@
           "lo": 21.22339
         },
         {
-          "n": "Piața Victoriei",
+          "n": "Piața Victoriei (roată panoramică, carusel-brad)",
           "la": 45.75288,
           "lo": 21.22533
         },
         {
-          "n": "Piața Libertății",
+          "n": "Piața Libertății (carusel)",
           "la": 45.75596,
           "lo": 21.22716
         },
@@ -1026,7 +1026,7 @@
       "web": "https://iuliustown.ro/ro/evenimente",
       "venues": [
         {
-          "n": "Iulius Town (patinoar în Iulius Gardens, trenuleț în Atrium)",
+          "n": "Iulius Town (patinoar în Iulius Gardens: L–V 14–22, S–D 12–22, 40 lei, copii 30 lei; trenuleț în Atrium)",
           "la": 45.76669,
           "lo": 21.22878
         }
