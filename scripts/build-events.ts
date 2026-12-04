@@ -403,11 +403,16 @@ async function cinemaSite(): Promise<Film[]> {
     const name = dec(String(ev?.name ?? (crumb ? JSON.parse(`"${crumb}"`) : '')).replace(/\s+\d{2}[.-]\d{2}[.-]\d{4}.*$/, ''));
     if (!start || !v || !name) { console.log(`::warning title=Program cinema::pagină fără date: ${u}`); continue; }
     if (/grădiniț|gradinit|clasa |școli|scoli/i.test(name)) continue; // proiecțiile pentru grupuri de școlari
-    const text = dec(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' '));
-    const talk = text.match(/Proiecți[ea] urmată de (?:o )?(discuți[ea][^.]{3,180})/)?.[1];
-    const head = text.slice(0, text.indexOf(name) > 0 ? text.indexOf(name) : 0);
+    // Doar partea despre proiecția asta: pagina listează mai jos și alte proiecții („Urmează în program”).
+    const cut = h.search(/Urmează în program|Descoperă tot programul/);
+    const own = cut > 0 ? h.slice(0, cut) : h;
+    const text = dec(own.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' '));
+    const talkRaw = own.match(/>\s*Proiecți[ea] urmată de (?:o )?(discuți[ea][^<]{3,220})</)?.[1];
+    const talk = talkRaw ? dec(talkRaw).replace(/[.\s]+$/, '') : undefined;
+    const at = text.indexOf(name);
+    const head = at > 0 ? text.slice(Math.max(0, at - 120), at) : '';
     const label = /Avanpremieră/.test(head) ? 'avanpremieră' : /Premieră/.test(head) ? 'premieră' : undefined;
-    const dub = /Dublat în\s*RO/.test(text.slice(0, 2500)) ? 'dublat în română' : undefined;
+    const dub = /Dublat în\s*Română/.test(text) || /Dublat în\s*RO\b/.test(text) ? 'dublat în română' : undefined;
     const isEvent = u.includes('/evenimente/');
     const k: Film['k'] = isEvent ? (/stand-?up|comedy/i.test(name) ? 'theatre' : 'concert') : 'film';
     out.push({ v, d: start[1], t: start[2], n: name, u, b: u, x: [label, dub].filter(Boolean).join(', ') || undefined, ...(talk ? { q: `Urmat de ${talk}` } : {}), k });
