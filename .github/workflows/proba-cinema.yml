@@ -14,9 +14,11 @@ jobs:
           python3 - <<'PY'
           import re,urllib.request
           h=open('out/xprogram.html',errors='ignore').read()
-          print('SCRIPTS',re.findall(r'<script[^>]*src="([^"]+)"',h))
-          for m in re.findall(r'<script[^>]*>(.*?)</script>',h,re.S)[:8]: print('INLINE',re.sub(r'\s+',' ',m)[:1500])
-          print('APIS',sorted(set(re.findall(r'["\'](/(?:api|ajax|program|json)[^"\'\s]*)',h))))
-          print('DATA', sorted(set(re.findall(r'data-[a-z-]+',h)))[:60])
-          b=re.search(r'<body.*',h,re.S).group(0); t=re.sub(r'<script.*?</script>|<style.*?</style>','',b,flags=re.S); t=re.sub(r'<[^>]+>',' ',t); print('TEXT',re.sub(r'\s+',' ',t)[:3000])
+          for m in re.findall(r'<[^>]*data-(?:date|week|filters|grid|vue-component)[^>]*>',h)[:12]: print('TAG',m[:400])
+          js=urllib.request.urlopen(urllib.request.Request('https://cinema-timisoara.ro/static/webpack_bundles/js/program-24b937c0a9e409ecc936.js',headers={'User-Agent':'timiGO-program/1.0'})).read().decode('utf8','ignore')
+          print('JSLEN',len(js))
+          for m in sorted(set(re.findall(r'["\'`](/[a-z_\-]+/[^"\'`\s]{0,80})',js))): print('PATH',m)
+          for k in ['fetch(','axios','/api','json']:
+            for mm in re.finditer(re.escape(k),js):
+              print('CTX',k,js[max(0,mm.start()-150):mm.start()+200].replace('\n',' ')); break
           PY
