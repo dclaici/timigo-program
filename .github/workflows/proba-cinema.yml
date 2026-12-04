@@ -11,11 +11,12 @@ jobs:
             f=out/$(echo "x$u" | tr '/.' '__').html
             curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{size_download} %{content_type}\n" "https://cinema-timisoara.ro/$u" || true
           done
-          tail -c 1400 out/xrobots_txt.html; echo
           python3 - <<'PY'
-          import re
+          import re,urllib.request
           h=open('out/xprogram.html',errors='ignore').read()
-          i=h.find('Vineri'); i = i if i>0 else h.find('DEC')
-          print(re.sub(r'\s+',' ',h[i-3000:i+5000]))
-          print(sorted(set(re.findall(r'href="(/[^"]+)"',h)))[:80])
+          print('SCRIPTS',re.findall(r'<script[^>]*src="([^"]+)"',h))
+          for m in re.findall(r'<script[^>]*>(.*?)</script>',h,re.S)[:8]: print('INLINE',re.sub(r'\s+',' ',m)[:1500])
+          print('APIS',sorted(set(re.findall(r'["\'](/(?:api|ajax|program|json)[^"\'\s]*)',h))))
+          print('DATA', sorted(set(re.findall(r'data-[a-z-]+',h)))[:60])
+          b=re.search(r'<body.*',h,re.S).group(0); t=re.sub(r'<script.*?</script>|<style.*?</style>','',b,flags=re.S); t=re.sub(r'<[^>]+>',' ',t); print('TEXT',re.sub(r'\s+',' ',t)[:3000])
           PY
