@@ -375,6 +375,46 @@ async function rugby(): Promise<SportItem[]> {
 
 /* ---------------------------------- Total ---------------------------------- */
 
+/**
+ * Cinema Victoria, Timiș, Studio și Johnny — cinema-timisoara.ro (Centrul de Proiecte), cu acordul lor (4 dec. 2026).
+ * Harta site-ului listează fiecare proiecție (/filme/<film>/<AAAA-LL-ZZ-HH-MM>/); pagina ei are datele
+ * standard schema.org (Event: nume, oră, cinematograf). Linkul duce chiar la pagina cu bilete.
+ */
+type Film = { v: string; d: string; t?: string; n: string; u?: string; x?: string; b?: string; q?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
+async function cinemaSite(): Promise<Film[]> {
+  const CIN: Record<string, string> = { victoria: 'cvictoria', timis: 'ctimis', studio: 'cstudio', johnny: 'cjohnny' };
+  const sm = await get('https://cinema-timisoara.ro/sitemap.xml');
+  const urls = [...new Set([...sm.matchAll(/<loc>\s*(https:\/\/cinema-timisoara\.ro\/(filme|evenimente)\/[a-z0-9-]+\/(\d{4}-\d{2}-\d{2})-(\d{2})-(\d{2})\/)\s*<\/loc>/g)]
+    .filter((m) => m[3] >= today && m[3] <= horizon).map((m) => m[1]))].sort();
+  const dec = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const out: Film[] = [];
+  for (const u of urls) {
+    await new Promise((r) => setTimeout(r, 300)); // politicos: o pagină pe rând
+    let h: string;
+    try { h = await get(u); } catch (e) { console.log(`::warning title=Program cinema::${String(e).slice(0, 200)}`); continue; }
+    let ev: any;
+    for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { const j = JSON.parse(m[1]); for (const g of (j['@graph'] ?? [j])) if (g?.['@type'] === 'Event' || g?.['@type'] === 'ScreeningEvent') ev = g; } catch { /* alt bloc */ }
+    }
+    const start = typeof ev?.startDate === 'string' ? ev.startDate.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/) : null;
+    const key = String(ev?.location?.['@id'] ?? ev?.location?.url ?? '').match(/cinematografe\/([a-z]+)/)?.[1];
+    const v = key ? CIN[key] : undefined;
+    const crumb = [...h.matchAll(/"position":\s*4,\s*"name":\s*"([^"]+)"/g)][0]?.[1];
+    const name = dec(String(ev?.name ?? (crumb ? JSON.parse(`"${crumb}"`) : '')).replace(/\s+\d{2}[.-]\d{2}[.-]\d{4}.*$/, ''));
+    if (!start || !v || !name) { console.log(`::warning title=Program cinema::pagină fără date: ${u}`); continue; }
+    if (/grădiniț|gradinit|clasa |școli|scoli/i.test(name)) continue; // proiecțiile pentru grupuri de școlari
+    const text = dec(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' '));
+    const talk = text.match(/Proiecți[ea] urmată de (?:o )?(discuți[ea][^.]{3,180})/)?.[1];
+    const head = text.slice(0, text.indexOf(name) > 0 ? text.indexOf(name) : 0);
+    const label = /Avanpremieră/.test(head) ? 'avanpremieră' : /Premieră/.test(head) ? 'premieră' : undefined;
+    const dub = /Dublat în\s*RO/.test(text.slice(0, 2500)) ? 'dublat în română' : undefined;
+    const isEvent = u.includes('/evenimente/');
+    const k: Film['k'] = isEvent ? (/stand-?up|comedy/i.test(name) ? 'theatre' : 'concert') : 'film';
+    out.push({ v, d: start[1], t: start[2], n: name, u, b: u, x: [label, dub].filter(Boolean).join(', ') || undefined, ...(talk ? { q: `Urmat de ${talk}` } : {}), k });
+  }
+  return out;
+}
+
 async function main() {
   const output = process.argv[2];
   if (!output) { console.error('Folosire: build-events.ts <ieșire.json>'); process.exit(2); }
@@ -448,10 +488,17 @@ async function main() {
   report.push(`Expoziții: ${exhCount}`);
   // Filmele de la Victoria, Timiș, Studio și Johnny (cinema.json), din newsletterul oficial „Cinefil de Cimișoara”,
   // cu acordul Centrului de Proiecte (4 dec. 2026); „u” = linkul de bilete.
-  type Film = { v: string; d: string; t?: string; n: string; u?: string; x?: string; b?: string; q?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
   let filmCount = 0;
-  const seenFilm = new Set<string>(); // capturile manuale și newsletterul se pot suprapune
-  for (const x of readJson<Film>(new URL('../cinema.json', import.meta.url), 'items')) {
+  const seenFilm = new Set<string>(); // site-ul și cinema.json (completări de mână) se pot suprapune
+  let fromSite: Film[] = [];
+  try { fromSite = await cinemaSite(); report.push(`Cinema (site): ${fromSite.length}`); }
+  catch (e) { console.log(`::warning title=Program cinema::${String(e).slice(0, 300)}`); report.push('Cinema (site): eroare'); }
+  if (!fromSite.length) { // site-ul n-a răspuns: păstrăm proiecțiile publicate deja
+    const kept = prev.filter((e) => ['cvictoria', 'ctimis', 'cstudio', 'cjohnny'].includes(e.v) && (e.s ?? '') >= today);
+    all.push(...kept); report.push(`Cinema: păstrate ${kept.length}`);
+    for (const e of kept) seenFilm.add(`${e.v}|${(e.s ?? '').slice(0, 10)}|${(e.s ?? '').slice(11, 16)}|${e.t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}`);
+  }
+  for (const x of [...fromSite, ...readJson<Film>(new URL('../cinema.json', import.meta.url), 'items')]) {
     if (!x || typeof x.n !== 'string' || !VENUES[x.v] || !day(x.d) || (x.t !== undefined && !/^\d{2}:\d{2}$/.test(x.t))) {
       console.log(`::warning title=Program::film greșit în cinema.json: ${JSON.stringify(x).slice(0, 150)}`); continue;
     }
