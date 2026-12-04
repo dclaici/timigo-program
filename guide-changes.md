@@ -1,18 +1,19 @@
-# Schimbări în ghid — 2026-12-03
+# Schimbări în ghid — 2026-12-04
 
-Locuri: 2054 → 2055. Apărute 1 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 27.
+Locuri: 2055 → 2056. Apărute 1 · dispărute 0 · redenumite 0 · schimbate 2 · site-uri moarte 27.
 
 ## Redenumite
 - nimic
 
 ## Au apărut
-- Patinoarul din Iulius Gardens (ice_rink) — Iulius Town, Iulius Gardens (Crăciun la Iulius Town) · https://www.openstreetmap.org/?mlat=45.76669&mlon=21.22878#map=19/45.76669/21.22878
+- Kaufland (supermarket) — Calea Torontalului 104D · https://www.openstreetmap.org/?mlat=45.78262&mlon=21.20688#map=19/45.78262/21.20688
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
 - nimic
 
 ## Schimbate
-- nimic
+- Biblioteca Centrală UPT (library): site: https://library.upt.ro/
+- Patinoarul din Iulius Gardens (ice_rink): adresa: Iulius Town, Iulius Gardens (Crăciun la Iulius Town) → Iulius Gardens, Family Plaza (Iulius Town); programul; site: https://iuliustown.ro/ro/evenimente/tu-dai-magie-craciunului-sarbatoreste-l-pe-patine-la-iulius-town-timisoara
 
 ## Site-uri care nu mai merg
 - Biserica Militară: http://www.parohiacetate.ro/ (domeniul nu mai există)
