@@ -1,0 +1,17 @@
+name: Proba cinema (temporar)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out
+          UA="timiGO-program/1.0 (+https://github.com/dclaici/timigo-program)"
+          for u in "" "robots.txt" "program" "sitemap.xml" "wp-json/" ; do
+            f=out/$(echo "x$u" | tr '/.' '__').html
+            curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{size_download} %{content_type}\n" "https://cinema-timisoara.ro/$u" || true
+          done
+          head -c 600 out/x.html; echo
+          grep -oE 'https://[^"'"'"' ]*(api|json|graphql)[^"'"'"' ]*' out/*.html | sort -u | head -30
+      - uses: actions/upload-artifact@v4
+        with: { name: cinema, path: out }
