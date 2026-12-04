@@ -15,10 +15,18 @@ jobs:
           import re,urllib.request
           h=open('out/xprogram.html',errors='ignore').read()
           for m in re.findall(r'<[^>]*data-(?:date|week|filters|grid|vue-component)[^>]*>',h)[:12]: print('TAG',m[:400])
-          js=urllib.request.urlopen(urllib.request.Request('https://cinema-timisoara.ro/static/webpack_bundles/js/program-24b937c0a9e409ecc936.js',headers={'User-Agent':'timiGO-program/1.0'})).read().decode('utf8','ignore')
-          print('JSLEN',len(js))
-          for k in ['program','XMLHttp','.get(','url:','endpoint','performances','screening','reprezent','/ro/','origin']:
+          R=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO-program/1.0'})).read().decode('utf8','ignore')
+          js=R('https://cinema-timisoara.ro/static/webpack_bundles/js/base-5164b46178e14692d2d5.js')
+          for k in ['fetch(','axios','"/api','/program/','date=','week']:
             for n,mm in enumerate(re.finditer(re.escape(k),js)):
-              if n>=3: break
-              print('CTX',k,js[max(0,mm.start()-160):mm.start()+200].replace('\n',' '))
+              if n>=2: break
+              print('CTX',k,js[max(0,mm.start()-200):mm.start()+250].replace('\n',' '))
+          sm=open('out/xsitemap_xml.html',errors='ignore').read()
+          locs=re.findall(r'<loc>([^<]+)',sm); print('NLOC',len(locs))
+          import collections; c=collections.Counter('/'.join(l.split('/')[:4]) for l in locs); print('PAT',c.most_common(15))
+          print('SAMPLE',[l for l in locs if '/filme/' in l][:3],[l for l in locs if 'reprez' in l or 'program' in l][:5])
+          f=[l for l in locs if '/filme/' in l]
+          if f:
+            h2=R(f[-1]); b=re.sub(r'<script.*?</script>|<style.*?</style>','',h2,flags=re.S); t=re.sub(r'<[^>]+>',' ',b); print('FILMTEXT',f[-1],re.sub(r'\s+',' ',t)[:2500])
+            print('FILMLINKS',sorted(set(re.findall(r'href="(/[^"]+)"',h2)))[:60])
           PY
