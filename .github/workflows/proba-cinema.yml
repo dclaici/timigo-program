@@ -11,7 +11,5 @@ jobs:
             f=out/$(echo "x$u" | tr '/.' '__').html
             curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{size_download} %{content_type}\n" "https://cinema-timisoara.ro/$u" || true
           done
-          head -c 600 out/x.html; echo
+          head -c 600 out/x.html; echo; head -c 3000 out/xrobots_txt.html; echo; python3 -c "import re,sys;h=open('out/x.html',errors='ignore').read();print(len(h));print(sorted(set(re.findall(r'(?:href|src)=\"([^\"]+)',h)))[:120])"
           grep -oE 'https://[^"'"'"' ]*(api|json|graphql)[^"'"'"' ]*' out/*.html | sort -u | head -30
-      - uses: actions/upload-artifact@v4
-        with: { name: cinema, path: out }
