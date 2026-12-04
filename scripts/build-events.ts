@@ -243,7 +243,7 @@ async function opera(): Promise<Ev[]> {
     const s = `${d[3]}-${pad(month(d[2]))}-${pad(d[1])}T${pad(d[4])}:${d[5]}`;
     if (s.slice(0, 10) < today || s.slice(0, 10) > horizon) continue;
     const k: Kind = /tur/i.test(kind + a[2]) ? 'tour' : /balet|operă|operetă|musical/i.test(kind) ? 'opera' : /concert|recital/i.test(kind + a[2]) ? 'concert' : /copii/i.test(kind) ? 'kids' : 'opera';
-    out.push({ v: 'opera', t: text(a[2]), a: [author, kind].filter(Boolean).join(' · ') || undefined, s, k, u: abs(base, a[1]), x: /epuizat/i.test(banner) ? 'sold' : undefined });
+    out.push({ v: 'opera', t: text(a[2]), a: [author, kind].map((z) => z.replace(/^[\s,;·–-]+|[\s,;·–-]+$/g, '')).filter(Boolean).join(' · ') || undefined, s, k, u: abs(base, a[1]), x: /epuizat/i.test(banner) ? 'sold' : undefined });
   }
   return out;
 }
