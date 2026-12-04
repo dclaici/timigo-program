@@ -19,7 +19,9 @@ import https from 'node:https';
 import { X509Certificate } from 'node:crypto';
 
 type Kind = 'opera' | 'theatre' | 'concert' | 'kids' | 'film' | 'exhibition' | 'tour' | 'sport';
-export interface Ev { v: string; t: string; s?: string; k: Kind; u?: string; b?: string; x?: string; a?: string; e?: string }
+export interface Ev { v: string; t: string; s?: string; k: Kind; u?: string; b?: string; x?: string; a?: string; e?: string;
+  /** Discuția de după proiecție (regizor, actori): aplicațiile noi o arată pe rând separat; în x rămâne pentru cele vechi. */
+  q?: string }
 
 /** Locurile: numele afișat, coordonatele și un model după care le găsim printre locurile din ghid. */
 export const VENUES: Record<string, { n: string; la: number; lo: number; match: string; web: string; r?: number }> = {
@@ -446,7 +448,7 @@ async function main() {
   report.push(`Expoziții: ${exhCount}`);
   // Filmele de la Victoria, Timiș, Studio și Johnny (cinema.json), din newsletterul oficial „Cinefil de Cimișoara”,
   // cu acordul Centrului de Proiecte (4 dec. 2026); „u” = linkul de bilete.
-  type Film = { v: string; d: string; t?: string; n: string; u?: string; x?: string; b?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
+  type Film = { v: string; d: string; t?: string; n: string; u?: string; x?: string; b?: string; q?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
   let filmCount = 0;
   const seenFilm = new Set<string>(); // capturile manuale și newsletterul se pot suprapune
   for (const x of readJson<Film>(new URL('../cinema.json', import.meta.url), 'items')) {
@@ -457,7 +459,7 @@ async function main() {
     const fk = `${x.v}|${x.d}|${x.t ?? ''}|${x.n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}`;
     if (seenFilm.has(fk)) continue;
     seenFilm.add(fk);
-    all.push({ v: x.v, t: x.n, s: x.t ? `${x.d}T${x.t}` : x.d, k: x.k && ['film', 'concert', 'theatre', 'kids'].includes(x.k) ? x.k : 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: x.x });
+    all.push({ v: x.v, t: x.n, s: x.t ? `${x.d}T${x.t}` : x.d, k: x.k && ['film', 'concert', 'theatre', 'kids'].includes(x.k) ? x.k : 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: [x.x, x.q].filter(Boolean).join(' · ') || undefined, ...(x.q ? { q: x.q } : {}) });
     filmCount++;
   }
   report.push(`Filme: ${filmCount}`);

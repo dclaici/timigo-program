@@ -1,5 +1,5 @@
 {
- "note": "Filmele de la Cinema Victoria (cvictoria), Timiș (ctimis), Studio (cstudio) și Johnny (cjohnny), din newsletterul oficial Cinefil de Cimișoara, cu acordul Centrului de Proiecte. d = AAAA-LL-ZZ, t = HH:MM, n = titlul, u = link bilete, x = notă scurtă (de ex. preț). k = tipul, dacă nu e film (concert, theatre pentru spectacole).",
+ "note": "Filmele de la Cinema Victoria (cvictoria), Timiș (ctimis), Studio (cstudio) și Johnny (cjohnny), din newsletterul oficial Cinefil de Cimișoara, cu acordul Centrului de Proiecte. d = AAAA-LL-ZZ, t = HH:MM, n = titlul, u = link bilete, x = notă scurtă (de ex. preț). q = discuția de după proiecție (regizor, actori, echipa), pe rând separat. k = tipul, dacă nu e film (concert, theatre pentru spectacole).",
  "items": [
   {
    "v": "cvictoria",
@@ -28,7 +28,8 @@
    "t": "19:00",
    "n": "La bola negra",
    "u": "https://cinema-timisoara.ro/",
-   "x": "avanpremieră, discuție cu regizorul Eugen Jebeleanu"
+   "x": "avanpremieră",
+   "q": "Urmat de discuție cu regizorul Eugen Jebeleanu, în cadrul European Cinema Night"
   },
   {
    "v": "cvictoria",
@@ -36,7 +37,8 @@
    "t": "20:00",
    "n": "Johnny's back!",
    "u": "https://cinema-timisoara.ro/",
-   "x": "double bill Tineri regizori timișoreni, discuție cu regizorul Marius Lupoian"
+   "x": "double bill Tineri regizori timișoreni",
+   "q": "Urmat de discuție cu regizorul Marius Lupoian"
   },
   {
    "v": "ctimis",
@@ -82,7 +84,8 @@
    "t": "17:00",
    "n": "Lumina",
    "u": "https://cinema-timisoara.ro/",
-   "x": "premieră, discuție cu regizorul Marian Crișan și actorii"
+   "x": "premieră",
+   "q": "Urmat de discuție cu regizorul Marian Crișan și actorii Andrei Voicu și Marius Cordoș"
   },
   {
    "v": "cvictoria",
@@ -261,7 +264,7 @@
    "t": "18:00",
    "n": "Dincolo de granițe",
    "u": "https://cinema-timisoara.ro/",
-   "x": "urmat de discuție cu echipa cineclubului"
+   "q": "Urmat de discuție cu echipa cineclubului"
   },
   {
    "v": "ctimis",
