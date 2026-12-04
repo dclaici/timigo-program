@@ -8,15 +8,8 @@ jobs:
           python3 - <<'PY'
           import re,urllib.request
           R=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO/1.0'}),timeout=30).read().decode('utf8','ignore')
-          ics=re.sub(r'\r?\n[ \t]','',R('https://www.tntm.ro/events.ics'))
-          for b in ics.split('BEGIN:VEVENT')[1:5]:
-            for k in ('SUMMARY','DESCRIPTION','URL'):
-              m=re.search('^'+k+r'(?:;[^:]*)?:(.*)$',b,re.M); print('TNT',k,(m.group(1) if m else '')[:700])
-          u=re.search(r'^URL(?:;[^:]*)?:(.*)$',ics.split('BEGIN:VEVENT')[1],re.M).group(1).strip()
-          h=R(u); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)))
-          i=max(0,t.find('Regia')); print('TNTPAGE',u,t[max(0,i-1500):i+800])
-          h=R('https://tm-t.ro/program?y=2026&m=12'); bl=h.split('class="type-tribe_events')[1:3]
-          for b in bl: print('CSIKY',re.sub(r'\s+',' ',b)[:1500])
-          d=re.search(r'class="url" href="([^"]+)"',bl[0]).group(1); h2=R(d); t2=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',h2,flags=re.S)))
-          i=t2.find('Rendez'); i = i if i>0 else t2.find('Szerz'); print('CSIKYPAGE',d,t2[max(0,i-1200):i+800] if i>0 else t2[:2500])
+          for u in ['https://www.tntm.ro/programul-lunii/in-calea-celor-vii-7/','https://www.tntm.ro/programul-lunii/anna-karenina-12/','https://www.tntm.ro/programul-lunii/edmond-3/']:
+            h=R(u); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)))
+            k=t.find('Tur Virtual'); k=t.find('News',k)
+            print('TNTPAGE',u,t[k:k+1800])
           PY
