@@ -444,6 +444,19 @@ async function main() {
     exhCount++;
   }
   report.push(`Expoziții: ${exhCount}`);
+  // Filmele de la Victoria, Timiș, Studio și Johnny (cinema.json), din newsletterul oficial „Cinefil de Cimișoara”,
+  // cu acordul Centrului de Proiecte (4 dec. 2026); „u” = linkul de bilete.
+  type Film = { v: string; d: string; t?: string; n: string; u?: string; x?: string; b?: string };
+  let filmCount = 0;
+  for (const x of readJson<Film>(new URL('../cinema.json', import.meta.url), 'items')) {
+    if (!x || typeof x.n !== 'string' || !VENUES[x.v] || !day(x.d) || (x.t !== undefined && !/^\d{2}:\d{2}$/.test(x.t))) {
+      console.log(`::warning title=Program::film greșit în cinema.json: ${JSON.stringify(x).slice(0, 150)}`); continue;
+    }
+    if (x.d < today || x.d > horizon) continue;
+    all.push({ v: x.v, t: x.n, s: x.t ? `${x.d}T${x.t}` : x.d, k: 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: x.x });
+    filmCount++;
+  }
+  report.push(`Filme: ${filmCount}`);
   // Meciurile de acasă și cursele: listă separată „sport” (versiunile vechi ale aplicației n-o citesc).
   const sportFile = new URL('../sport.json', import.meta.url);
   const sportIn: SportItem[] = readJson<SportItem>(sportFile, 'items').filter((it) => {
