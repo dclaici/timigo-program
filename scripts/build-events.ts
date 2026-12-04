@@ -414,7 +414,7 @@ async function cinemaSite(): Promise<Film[]> {
     const label = /Avanpremieră/.test(head) ? 'avanpremieră' : /Premieră/.test(head) ? 'premieră' : undefined;
     const dub = /Dublat în\s*Română/.test(text) || /Dublat în\s*RO\b/.test(text) ? 'dublat în română' : undefined;
     // Regizorul, țara și anul (din fișa filmului): un rând scurt sub titlu, ca la Operă compozitorul.
-    const meta = text.match(/Regia (.{2,160}?) Țara (.{2,120}?) Anul (\d{4})/);
+    const meta = text.match(/Regia (.{2,160}?)(?: Cu .{2,300}?)? Țara (.{2,120}?) Anul (\d{4})/);
     const short = (list: string, n: number) => { const p = list.split(/,\s*/).filter(Boolean); return p.slice(0, n).join(', ') + (p.length > n ? ' …' : ''); };
     const by = meta ? `${short(meta[1], 2)} · ${short(meta[2], 2)}, ${meta[3]}` : undefined;
     const isEvent = u.includes('/evenimente/');
