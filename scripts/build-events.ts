@@ -154,6 +154,34 @@ async function intermediate(host: string): Promise<string> {
   return new X509Certificate(der).toString();
 }
 
+/** Autorul unei piese, din pagina spectacolului (o dată pe spectacol); fără autor clar, nimic. */
+const authorCache = new Map<string, string | undefined>();
+async function playAuthor(url: string, pick: (h: string) => string | undefined): Promise<string | undefined> {
+  if (authorCache.has(url)) return authorCache.get(url);
+  let a: string | undefined;
+  try { await new Promise((r) => setTimeout(r, 300)); a = pick(await get(url))?.replace(/\s+/g, ' ').trim(); } catch { /* fără autor */ }
+  if (a && (a.length < 3 || a.length > 70)) a = undefined;
+  authorCache.set(url, a);
+  return a;
+}
+const plain = (h: string) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' | ')).replace(/ /g, ' ').replace(/\s+/g, ' ').replace(/(\|\s*)+/g, '| ');
+/** TNT: pagina zilei trimite la pagina spectacolului; sub titlu scrie „de X”, „după romanul lui Y” etc. */
+function tntAuthor(h: string): string | undefined {
+  const body = plain(/entry-content[^>]*>([\s\S]*?)<\/article>/.exec(h)?.[1] ?? '');
+  const head = body.split(/Data premierei|Durata|Distribu/)[0].slice(0, 400);
+  return /după (?:romanul|nuvela|piesa|opera|povestea|textul)?\s*(?:lui\s+)?\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
+    ?? /(?:^|\|)\s*de\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
+    ?? /(?:scenariu|text|dramatizare)[^|]{0,30}\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1];
+}
+/** Teatrul Maghiar: „Home / Titlu  Autor  Titlu  Regizor: …”. */
+function csikyAuthor(title: string) {
+  return (h: string): string | undefined => {
+    const t = plain(h).replace(/\|\s*/g, ' ');
+    const esc = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`Home / ${esc} (.{3,70}?) ${esc} (?:Regizor|Rendező|Director|Regia)`).exec(t)?.[1];
+  };
+}
+
 /* ---------------------------------- Surse ---------------------------------- */
 
 /** Filarmonica Banatul — WordPress „The Events Calendar”, interfața JSON. */
@@ -191,7 +219,10 @@ async function tnt(): Promise<Ev[]> {
     const desc = f('DESCRIPTION') ?? '';
     const ticket = /url="(https:\/\/(?:www\.)?(?:eventim|bilete|iabilet|entertix)[^"]+)"/.exec(desc)?.[1];
     const cat = f('CATEGORIES') ?? '';
-    out.push({ v: 'tnt', t: cap(sum[0].trim()), s, k: /copii/i.test(cat) ? 'kids' : 'theatre', u: f('URL'), b: ticket, x: sum.length > 2 ? sum[1].replace(/"/g, '').trim() : undefined });
+    const evUrl = f('URL')?.trim();
+    let a: string | undefined;
+    if (evUrl) { const page = await get(evUrl).catch(() => ''); const show = /<h4><a[^>]*href="(https:\/\/[^"]+)"/.exec(page)?.[1]; if (show) a = await playAuthor(show, tntAuthor); }
+    out.push({ v: 'tnt', t: cap(sum[0].trim()), ...(a ? { a } : {}), s, k: /copii/i.test(cat) ? 'kids' : 'theatre', u: f('URL'), b: ticket, x: sum.length > 2 ? sum[1].replace(/"/g, '').trim() : undefined });
   }
   return out;
 }
@@ -267,7 +298,8 @@ async function csiky(): Promise<Ev[]> {
       // Turneele (Sibiu, Oradea…) nu sunt în Timișoara: păstrăm doar sălile teatrului și Casa Maghiară.
       const hall = text(when[3]);
       if (!/hall|terem|timi[șş]|sala|casa|house/i.test(hall.split('/')[0])) continue;
-      out.push({ v: 'csiky', t: title, s, k: /bábsz|puppet|marionet|copii|gyerek/i.test(block) ? 'kids' : 'theatre', u: details || 'https://tm-t.ro/programme', b: decode(ticket ?? '') || undefined, x: [hall.split('/')[0].trim(), note.length < 60 ? note : ''].filter(Boolean).join(' · ') || undefined });
+      const a = details ? await playAuthor(details, csikyAuthor(title)) : undefined;
+      out.push({ v: 'csiky', t: title, ...(a ? { a } : {}), s, k: /bábsz|puppet|marionet|copii|gyerek/i.test(block) ? 'kids' : 'theatre', u: details || 'https://tm-t.ro/programme', b: decode(ticket ?? '') || undefined, x: [hall.split('/')[0].trim(), note.length < 60 ? note : ''].filter(Boolean).join(' · ') || undefined });
     }
   }
   return out;
