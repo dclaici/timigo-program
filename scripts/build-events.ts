@@ -170,7 +170,7 @@ function tntAuthor(h: string): string | undefined {
   const body = plain(/entry-content[^>]*>([\s\S]*?)<\/article>/.exec(h)?.[1] ?? '');
   const head = body.split(/Data premierei|Durata|Distribu/)[0].slice(0, 400);
   return /după (?:romanul|nuvela|piesa|opera|povestea|textul)?\s*(?:lui\s+)?\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
-    ?? /(?:^|\|)\s*de\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
+    ?? /\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
     ?? /(?:scenariu|text|dramatizare)[^|]{0,30}\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1];
 }
 /** Teatrul Maghiar: „Home / Titlu  Autor  Titlu  Regizor: …”. */
@@ -178,7 +178,8 @@ function csikyAuthor(title: string) {
   return (h: string): string | undefined => {
     const t = plain(h).replace(/\|\s*/g, ' ');
     const esc = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(`Home / ${esc} (.{3,70}?) ${esc} (?:Regizor|Rendező|Director|Regia)`).exec(t)?.[1];
+    return new RegExp(`Home / ${esc} (.{3,70}?) ${esc} (?:Regizor|Rendező|Director|Regia)`, 'i').exec(t)?.[1]
+      ?? /Home \/ (.{2,80}?) (.{3,70}?) \1 (?:Regizor|Rendező|Director|Regia)/i.exec(t)?.[2];
   };
 }
 
@@ -221,7 +222,7 @@ async function tnt(): Promise<Ev[]> {
     const cat = f('CATEGORIES') ?? '';
     const evUrl = f('URL')?.trim();
     let a: string | undefined;
-    if (evUrl) { const page = await get(evUrl).catch(() => ''); const show = /<h4><a[^>]*href="(https:\/\/[^"]+)"/.exec(page)?.[1]; if (show) a = await playAuthor(show, tntAuthor); }
+    if (evUrl) { const page = await get(evUrl).catch(() => ''); const show = /<h4><a[^>]*href="(https?:\/\/[^"]+)"/.exec(page)?.[1]?.replace(/^http:/, 'https:'); if (show) a = await playAuthor(show, tntAuthor); }
     out.push({ v: 'tnt', t: cap(sum[0].trim()), ...(a ? { a } : {}), s, k: /copii/i.test(cat) ? 'kids' : 'theatre', u: f('URL'), b: ticket, x: sum.length > 2 ? sum[1].replace(/"/g, '').trim() : undefined });
   }
   return out;
