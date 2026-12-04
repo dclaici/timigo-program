@@ -11,5 +11,11 @@ jobs:
             f=out/$(echo "x$u" | tr '/.' '__').html
             curl -sSL -A "$UA" -o "$f" -w "$u -> %{http_code} %{size_download} %{content_type}\n" "https://cinema-timisoara.ro/$u" || true
           done
-          head -c 600 out/x.html; echo; head -c 3000 out/xrobots_txt.html; echo; python3 -c "import re,sys;h=open('out/x.html',errors='ignore').read();print(len(h));print(sorted(set(re.findall(r'(?:href|src)=\"([^\"]+)',h)))[:120])"
-          grep -oE 'https://[^"'"'"' ]*(api|json|graphql)[^"'"'"' ]*' out/*.html | sort -u | head -30
+          tail -c 1400 out/xrobots_txt.html; echo
+          python3 - <<'PY'
+          import re
+          h=open('out/xprogram.html',errors='ignore').read()
+          i=h.find('Vineri'); i = i if i>0 else h.find('DEC')
+          print(re.sub(r'\s+',' ',h[i-3000:i+5000]))
+          print(sorted(set(re.findall(r'href="(/[^"]+)"',h)))[:80])
+          PY
