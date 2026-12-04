@@ -229,6 +229,9 @@ async function tnt(): Promise<Ev[]> {
 }
 
 /** Opera Națională Română — pagina „Spectacole”. */
+const KNOWN_AUTHORS: [RegExp, string][] = [
+  [/sp[ăa]rg[ăa]torul de nuci/i, 'Piotr Ilici Ceaikovski'],
+];
 async function opera(): Promise<Ev[]> {
   const base = 'https://www.ort.ro';
   const html = await get(`${base}/ro/Spectacole.html`, await intermediate('www.ort.ro'));
@@ -236,7 +239,9 @@ async function opera(): Promise<Ev[]> {
   for (const block of html.split('class="nume-tip-eveniment2').slice(1)) {
     const kind = text(/^[^>]*>([^<]*)</.exec(block)?.[1] ?? '');
     const a = /class="titlu-eveniment2"><a href="([^"]+)">([^<]+)</.exec(block);
-    const author = text(/class="titlu-eveniment3">([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '');
+    const author0 = text(/class="titlu-eveniment3">([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '');
+    // Când site-ul nu scrie compozitorul la un titlu clasic, îl completăm (fapte de enciclopedie, nu presupuneri).
+    const author = author0 || (KNOWN_AUTHORS.find(([re]) => re.test(text(/class="titlu-eveniment2"><a[^>]*>([^<]+)</.exec(block)?.[1] ?? '')))?.[1] ?? '');
     const banner = text(/class="data-banner">([\s\S]*?)<\/div>/.exec(block)?.[1] ?? '');
     const d = /(\d{1,2})\s+([A-ZĂÂÎȘȚa-zăâîșț]+)\s+(\d{4}),?\s*Ora\s*:\s*(\d{1,2}):(\d{2})/i.exec(banner);
     if (!a || !d || !month(d[2])) continue;
