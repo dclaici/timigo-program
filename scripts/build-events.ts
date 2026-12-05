@@ -22,10 +22,8 @@ type Kind = 'opera' | 'theatre' | 'concert' | 'kids' | 'film' | 'exhibition' | '
 export interface Ev { v: string; t: string; s?: string; k: Kind; u?: string; b?: string; x?: string; a?: string; e?: string;
   /** Discuția de după proiecție (regizor, actori): aplicațiile noi o arată pe rând separat; în x rămâne pentru cele vechi. */
   q?: string;
-  /** Titlul în altă limbă, din sursa oficială: en = titlul internațional al filmului, hu = titlul original de la Teatrul Maghiar. */
-  tt?: Partial<Record<'en' | 'hu' | 'de', string>>;
-  /** Nota scurtă în altă limbă, tot din sursa oficială. */
-  tx?: Partial<Record<'en' | 'hu' | 'de', string>> }
+  /** Titlul în altă limbă, din sursa oficială: o = titlul original/internațional al filmului, hu = titlul maghiar de la Teatrul Maghiar. */
+  tt?: Partial<Record<'o' | 'hu', string>>; }
 
 /** Locurile: numele afișat, coordonatele și un model după care le găsim printre locurile din ghid. */
 export const VENUES: Record<string, { n: string; la: number; lo: number; match: string; web: string; r?: number }> = {
@@ -174,18 +172,9 @@ const plain = (h: string) => decode(h.replace(/<script[\s\S]*?<\/script>|<style[
 function tntAuthor(h: string): string | undefined {
   const body = plain(/entry-content[^>]*>([\s\S]*?)<\/article>/.exec(h)?.[1] ?? '');
   const head = body.split(/Data premierei|Durata|Distribu/)[0].slice(0, 400);
-  return /după (?:romanul|nuvela|piesa|opera|povestea|textul)?\s*(?:lui\s+)?\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
-    ?? /\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1]
-    ?? /(?:scenariu|text|dramatizare)[^|]{0,30}\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,40})/.exec(head)?.[1];
-}
-/** Teatrul Maghiar: „Home / Titlu  Autor  Titlu  Regizor: …”. */
-function csikyAuthor(title: string) {
-  return (h: string): string | undefined => {
-    const t = plain(h).replace(/\|\s*/g, ' ');
-    const esc = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(`Home / ${esc} (.{3,70}?) ${esc} (?:Regizor|Rendező|Director|Regia)`, 'i').exec(t)?.[1]
-      ?? /Home \/ (.{2,80}?) (.{3,70}?) \1 (?:Regizor|Rendező|Director|Regia)/i.exec(t)?.[2];
-  };
+  return /după (?:romanul|nuvela|piesa|opera|povestea|textul)?\s*(?:lui\s+)?\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,70})/.exec(head)?.[1]
+    ?? /\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,70})/.exec(head)?.[1]
+    ?? /(?:scenariu|text|dramatizare)[^|]{0,30}\bde\s+\|?\s*([A-ZĂÂÎȘȚ][^|,;]{2,70})/.exec(head)?.[1];
 }
 
 /* ---------------------------------- Surse ---------------------------------- */
@@ -236,6 +225,7 @@ async function tnt(): Promise<Ev[]> {
 /** Opera Națională Română — pagina „Spectacole”. */
 const KNOWN_AUTHORS: [RegExp, string][] = [
   [/sp[ăa]rg[ăa]torul de nuci/i, 'Piotr Ilici Ceaikovski'],
+  [/baiadera/i, 'Ludwig Minkus'],
 ];
 async function opera(): Promise<Ev[]> {
   const base = 'https://www.ort.ro';
@@ -306,7 +296,8 @@ async function csiky(): Promise<Ev[]> {
       for (const hb of hu.split('class="type-tribe_events').slice(1)) {
         const k = imgKey(hb);
         const ht = decode(/title="([^"]+)"/.exec(hb)?.[1] ?? '').trim();
-        if (k && ht) huByImg.set(k, { t: ht, a: text(/font-size:\s*22px;[^"]*">([^<]{3,80})<\/div>/.exec(hb)?.[1] ?? '') });
+        if (k && ht && huByImg.has(k) && huByImg.get(k)!.t !== ht) { huByImg.set(k, { t: '', a: '' }); continue; } // afiș comun: nu ghicim
+        if (k && ht && !huByImg.has(k)) huByImg.set(k, { t: ht, a: text(/font-size:\s*22px;[^"]*">([^<]{3,80})<\/div>/.exec(hb)?.[1] ?? '') });
       }
     } catch { /* fără lista maghiară */ }
     for (const block of html.split('class="type-tribe_events').slice(1)) {
@@ -438,6 +429,7 @@ async function rugby(): Promise<SportItem[]> {
  * standard schema.org (Event: nume, oră, cinematograf). Linkul duce chiar la pagina cu bilete.
  */
 type Film = { v: string; d: string; t?: string; n: string; a?: string; tt?: Ev['tt']; u?: string; x?: string; b?: string; q?: string; k?: 'film' | 'concert' | 'theatre' | 'kids' };
+const cinemaFailed = new Set<string>(); // pagini de proiecție care n-au răspuns azi: le păstrăm pe cele publicate deja
 async function cinemaSite(): Promise<Film[]> {
   const CIN: Record<string, string> = { victoria: 'cvictoria', timis: 'ctimis', studio: 'cstudio', johnny: 'cjohnny' };
   const sm = await get('https://cinema-timisoara.ro/sitemap.xml');
@@ -448,7 +440,7 @@ async function cinemaSite(): Promise<Film[]> {
   for (const u of urls) {
     await new Promise((r) => setTimeout(r, 300)); // politicos: o pagină pe rând
     let h: string;
-    try { h = await get(u); } catch (e) { console.log(`::warning title=Program cinema::${String(e).slice(0, 200)}`); continue; }
+    try { h = await get(u); } catch (e) { cinemaFailed.add(u); console.log(`::warning title=Program cinema::${String(e).slice(0, 200)}`); continue; }
     let ev: any;
     for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       try { const j = JSON.parse(m[1]); for (const g of (j['@graph'] ?? [j])) if (g?.['@type'] === 'Event' || g?.['@type'] === 'ScreeningEvent') ev = g; } catch { /* alt bloc */ }
@@ -457,7 +449,9 @@ async function cinemaSite(): Promise<Film[]> {
     const key = String(ev?.location?.['@id'] ?? ev?.location?.url ?? '').match(/cinematografe\/([a-z]+)/)?.[1];
     const v = key ? CIN[key] : undefined;
     const crumb = [...h.matchAll(/"position":\s*4,\s*"name":\s*"([^"]+)"/g)][0]?.[1];
-    const name = dec(String(ev?.name ?? (crumb ? JSON.parse(`"${crumb}"`) : '')).replace(/\s+\d{2}[.-]\d{2}[.-]\d{4}.*$/, ''));
+    let crumbName = '';
+    try { crumbName = crumb ? JSON.parse(`"${crumb}"`) : ''; } catch { crumbName = crumb ?? ''; }
+    const name = dec(String(ev?.name ?? crumbName).replace(/\s+\d{2}[.-]\d{2}[.-]\d{4}.*$/, ''));
     if (!start || !v || !name) { console.log(`::warning title=Program cinema::pagină fără date: ${u}`); continue; }
     if (/grădiniț|gradinit|clasa |școli|scoli/i.test(name)) continue; // proiecțiile pentru grupuri de școlari
     // Doar partea despre proiecția asta: pagina listează mai jos și alte proiecții („Urmează în program”).
@@ -476,7 +470,7 @@ async function cinemaSite(): Promise<Film[]> {
     const by = meta ? `${short(meta[1], 2)} · ${short(meta[2], 2)}, ${meta[3]}` : undefined;
     const intl = dec(/<p class="is-headline[^"]*">([^<]{2,120})<\/p>/.exec(own)?.[1] ?? '');
     // Al doilea titlu e cel original sau internațional; dacă e traducerea românească (are diacritice), nu-l folosim.
-    const tt = intl && fold2(intl) !== fold2(name) && !/[ăâîșțşţ]/i.test(intl) ? { en: intl } : undefined;
+    const tt = intl && fold2(intl) !== fold2(name) && !/[ășțşţ]/i.test(intl) ? { o: intl } : undefined;
     const isEvent = u.includes('/evenimente/');
     const k: Film['k'] = isEvent ? (/stand-?up|comedy/i.test(name) ? 'theatre' : 'concert') : 'film';
     out.push({ v, d: start[1], t: start[2], n: name, ...(by ? { a: by } : {}), ...(tt ? { tt } : {}), u, b: u, x: [label, dub].filter(Boolean).join(', ') || undefined, ...(talk ? { q: `Urmat de ${talk}` } : {}), k });
@@ -562,20 +556,22 @@ async function main() {
   let fromSite: Film[] = [];
   try { fromSite = await cinemaSite(); report.push(`Cinema (site): ${fromSite.length}`); }
   catch (e) { console.log(`::warning title=Program cinema::${String(e).slice(0, 300)}`); report.push('Cinema (site): eroare'); }
-  if (!fromSite.length) { // site-ul n-a răspuns: păstrăm proiecțiile publicate deja
-    const kept = prev.filter((e) => ['cvictoria', 'ctimis', 'cstudio', 'cjohnny'].includes(e.v) && (e.s ?? '') >= today);
+  { // site-ul n-a răspuns deloc sau doar la unele pagini: păstrăm proiecțiile publicate deja pentru acelea
+    const kept = prev.filter((e) => ['cvictoria', 'ctimis', 'cstudio', 'cjohnny'].includes(e.v) && (e.s ?? '') >= today && (!fromSite.length || cinemaFailed.has(e.u ?? '')));
+    if (kept.length) {
     all.push(...kept); report.push(`Cinema: păstrate ${kept.length}`);
-    for (const e of kept) seenFilm.add(`${e.v}|${(e.s ?? '').slice(0, 10)}|${(e.s ?? '').slice(11, 16)}|${e.t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}`);
+    for (const e of kept) seenFilm.add(`${e.v}|${(e.s ?? '').slice(0, 10)}|${(e.s ?? '').slice(11, 16)}|${fold2(e.t)}`);
+    }
   }
   for (const x of [...fromSite, ...readJson<Film>(new URL('../cinema.json', import.meta.url), 'items')]) {
     if (!x || typeof x.n !== 'string' || !VENUES[x.v] || !day(x.d) || (x.t !== undefined && !/^\d{2}:\d{2}$/.test(x.t))) {
       console.log(`::warning title=Program::film greșit în cinema.json: ${JSON.stringify(x).slice(0, 150)}`); continue;
     }
     if (x.d < today || x.d > horizon) continue;
-    const fk = `${x.v}|${x.d}|${x.t ?? ''}|${x.n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')}`;
+    const fk = `${x.v}|${x.d}|${x.t ?? ''}|${fold2(x.n)}`;
     if (seenFilm.has(fk)) continue;
     seenFilm.add(fk);
-    all.push({ v: x.v, t: x.n, ...(typeof x.a === 'string' ? { a: x.a.slice(0, 120) } : {}), ...(x.tt?.en ? { tt: { en: String(x.tt.en).slice(0, 120) } } : {}), s: x.t ? `${x.d}T${x.t}` : x.d, k: x.k && ['film', 'concert', 'theatre', 'kids'].includes(x.k) ? x.k : 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: [x.x, x.q].filter(Boolean).join(' · ') || undefined, ...(x.q ? { q: x.q } : {}) });
+    all.push({ v: x.v, t: x.n, ...(typeof x.a === 'string' ? { a: x.a.slice(0, 120) } : {}), ...(x.tt?.o ? { tt: { o: String(x.tt.o).slice(0, 120) } } : {}), s: x.t ? `${x.d}T${x.t}` : x.d, k: x.k && ['film', 'concert', 'theatre', 'kids'].includes(x.k) ? x.k : 'film', u: x.u ?? VENUES[x.v].web, b: x.b, x: [x.x, x.q].filter(Boolean).join(' · ') || undefined, ...(x.q ? { q: x.q } : {}) });
     filmCount++;
   }
   report.push(`Filme: ${filmCount}`);
