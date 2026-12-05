@@ -11,7 +11,7 @@
       "web": "https://www.casadeculturatm.ro/",
       "venues": [
         {
-          "n": "Parcul Central (patinoar)",
+          "n": "Parcul Central (patinoar, trenuleț turistic)",
           "la": 45.75115,
           "lo": 21.22339
         },
@@ -21,7 +21,7 @@
           "lo": 21.22533
         },
         {
-          "n": "Piața Libertății (carusel)",
+          "n": "Piața Libertății (carusel, ateliere pentru copii la Container MIC · 10–22)",
           "la": 45.75596,
           "lo": 21.22716
         },
@@ -1011,6 +1011,22 @@
       "venues": [
         {
           "n": "Parcul Central, Aleea Personalităților (circuit de 80 m · L–J 12–21, V–D 11–22 · 40 lei)",
+          "la": 45.75115,
+          "lo": 21.22339
+        }
+      ]
+    },
+    {
+      "id": "trenulet-craciun-2026",
+      "icon": "🚂",
+      "n": "Trenulețul turistic de Crăciun",
+      "en": "Christmas tourist train",
+      "from": "2026-11-28",
+      "to": "2027-01-07",
+      "web": "https://visit-timisoara.com/ro/campaigns/targul-de-craciun-2026/",
+      "venues": [
+        {
+          "n": "Parcul Central, punctul de plecare (L–J 13–21, V–D 11–22 · 25 lei; 3–7 ani 20 lei; sub 3 ani gratuit)",
           "la": 45.75115,
           "lo": 21.22339
         }
