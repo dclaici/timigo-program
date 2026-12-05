@@ -1,72 +1,72 @@
 {
-  "note": "Curse și meciuri adăugate de mână (data AAAA-LL-ZZ, ora HH:MM). Meciurile de rugby vin automat de la Federație.",
-  "items": [
-    {
-      "d": "2026-11-29",
-      "t": "18:00",
-      "n": "🏀 România – Danemarca (baschet masculin, precalificări EuroBasket 2029)",
-      "venue": {
-        "n": "Sala „Constantin Jude”",
-        "la": 45.74621,
-        "lo": 21.24151
-      },
-      "u": "https://scmtimisoara.ro/euro-weekend-la-timisoara/",
-      "x": "bilete epuizate"
-    },
-    {
-      "d": "2026-12-06",
-      "n": "🤾 SCM Politehnica Timișoara – CSO Teutonii Ghimbav (handbal, Liga Zimbrilor, etapa 10)",
-      "venue": {
-        "n": "Sala „Constantin Jude”",
-        "la": 45.74621,
-        "lo": 21.24151
-      },
-      "u": "https://frh.ro/meci.php?id=111520",
-      "t": "19:00"
-    },
-    {
-      "d": "2027-03-21",
-      "n": "🏃 Timișoara 21K (semimaraton, 10 km, 5 km)",
-      "venue": {
-        "n": "Piața Libertății (start/sosire)",
-        "la": 45.75596,
-        "lo": 21.22716
-      },
-      "u": "https://worldsmarathons.com/marathon/timisoara-21k",
-      "x": "străzi închise în centru"
-    },
-    {
-      "d": "2026-12-13",
-      "n": "⚽ Poli Timișoara – CSM Slatina (Liga 2, etapa 17)",
-      "venue": {
-        "n": "Stadionul Electrica",
-        "la": 45.76931,
-        "lo": 21.25448
-      },
-      "u": "https://politehnicatimisoara.com/meciuri",
-      "t": "11:00"
-    },
-    {
-      "d": "2027-02-20",
-      "t": "11:00",
-      "n": "⚽ Poli Timișoara – Metaloglobus (Liga 2, etapa 18)",
-      "venue": {
-        "n": "Stadionul Electrica",
-        "la": 45.76931,
-        "lo": 21.25448
-      },
-      "u": "https://politehnicatimisoara.com/meciuri"
-    },
-    {
-      "d": "2027-03-06",
-      "t": "11:00",
-      "n": "⚽ Poli Timișoara – CS Dinamo București (Liga 2, etapa 20)",
-      "venue": {
-        "n": "Stadionul Electrica",
-        "la": 45.76931,
-        "lo": 21.25448
-      },
-      "u": "https://politehnicatimisoara.com/meciuri"
-    }
-  ]
+ "note": "Curse și meciuri adăugate de mână (data AAAA-LL-ZZ, ora HH:MM). Meciurile de rugby vin automat de la Federație.",
+ "items": [
+  {
+   "d": "2026-11-29",
+   "t": "18:00",
+   "n": "🏀 România – Danemarca (baschet masculin, precalificări EuroBasket 2029)",
+   "venue": {
+    "n": "Sala „Constantin Jude”",
+    "la": 45.74621,
+    "lo": 21.24151
+   },
+   "u": "https://scmtimisoara.ro/euro-weekend-la-timisoara/",
+   "x": "bilete epuizate"
+  },
+  {
+   "d": "2026-12-06",
+   "n": "🤾 SCM Politehnica Timișoara – CSO Teutonii Ghimbav (handbal, Liga Zimbrilor, etapa 10)",
+   "venue": {
+    "n": "Sala „Constantin Jude”",
+    "la": 45.74621,
+    "lo": 21.24151
+   },
+   "u": "https://frh.ro/meci.php?id=111520",
+   "t": "19:00"
+  },
+  {
+   "d": "2027-02-20",
+   "n": "⚽ Poli Timișoara – CSM Slatina (Liga 2, etapa 17)",
+   "venue": {
+    "n": "Stadionul Electrica",
+    "la": 45.76931,
+    "lo": 21.25448
+   },
+   "u": "https://politehnicatimisoara.com/meciuri",
+   "t": "11:00"
+  },
+  {
+   "d": "2027-02-27",
+   "t": "11:00",
+   "n": "⚽ Poli Timișoara – Metaloglobus (Liga 2, etapa 18)",
+   "venue": {
+    "n": "Stadionul Electrica",
+    "la": 45.76931,
+    "lo": 21.25448
+   },
+   "u": "https://politehnicatimisoara.com/meciuri"
+  },
+  {
+   "d": "2027-03-13",
+   "t": "11:00",
+   "n": "⚽ Poli Timișoara – CS Dinamo București (Liga 2, etapa 20)",
+   "venue": {
+    "n": "Stadionul Electrica",
+    "la": 45.76931,
+    "lo": 21.25448
+   },
+   "u": "https://politehnicatimisoara.com/meciuri"
+  },
+  {
+   "d": "2027-03-21",
+   "n": "🏃 Timișoara 21K (semimaraton, 10 km, 5 km)",
+   "venue": {
+    "n": "Piața Libertății (start/sosire)",
+    "la": 45.75596,
+    "lo": 21.22716
+   },
+   "u": "https://worldsmarathons.com/marathon/timisoara-21k",
+   "x": "străzi închise în centru"
+  }
+ ]
 }
