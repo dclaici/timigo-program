@@ -297,18 +297,18 @@ async function csiky(): Promise<Ev[]> {
   const [y, m] = today.split('-').map(Number);
   for (const [yy, mm] of [[y, m], m === 12 ? [y + 1, 1] : [y, m + 1]]) {
     const html = await get(`https://tm-t.ro/program?y=${yy}&m=${mm}`).then((h) => (h.includes('type-tribe_events') ? h : get(`https://tm-t.ro/programme?y=${yy}&m=${mm}`)));
-    // Aceeași lună în maghiară: titlul original al piesei și nota (supratitrare) pentru vizitatorii maghiari.
-    const huByTime = new Map<string, { t: string; x: string }>();
+    // Lista în maghiară (repertoriul): titlul original și autorul. Se potrivește cu programul după imaginea afișului,
+    // fiindcă adresele diferă între limbi și lista maghiară nu are date.
+    const imgKey = (b: string) => /<img[^>]*src="[^"]*\/([^/"]+?)(?:-resize-[^/"]*)?\.(?:jpe?g|png|webp)"/i.exec(b)?.[1]?.toLowerCase();
+    const huByImg = new Map<string, { t: string; a: string }>();
     try {
       const hu = await get(`https://tm-t.ro/hu/program?y=${yy}&m=${mm}`);
       for (const hb of hu.split('class="type-tribe_events').slice(1)) {
+        const k = imgKey(hb);
         const ht = decode(/title="([^"]+)"/.exec(hb)?.[1] ?? '').trim();
-        const hw = /tribe-address">\s*(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/.exec(hb);
-        if (!ht || !hw) continue;
-        const key = `${hw[1]}T${hw[2]}`; // slugurile diferă între limbi; ora e aceeași. Două piese la aceeași oră: nu ghicim.
-        huByTime.set(key, huByTime.has(key) ? { t: '', x: '' } : { t: ht, x: text(/opacity:0\.8;">([\s\S]*?)<\/div>/.exec(hb)?.[1] ?? '') });
+        if (k && ht) huByImg.set(k, { t: ht, a: text(/font-size:\s*22px;[^"]*">([^<]{3,80})<\/div>/.exec(hb)?.[1] ?? '') });
       }
-    } catch { /* fără maghiară luna asta */ }
+    } catch { /* fără lista maghiară */ }
     for (const block of html.split('class="type-tribe_events').slice(1)) {
       const title = decode(/title="([^"]+)"/.exec(block)?.[1] ?? '').trim();
       const when = /tribe-address">\s*(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})\s*<\/span>\s*-\s*<a>([^<]*)</.exec(block);
@@ -321,12 +321,10 @@ async function csiky(): Promise<Ev[]> {
       // Turneele (Sibiu, Oradea…) nu sunt în Timișoara: păstrăm doar sălile teatrului și Casa Maghiară.
       const hall = text(when[3]);
       if (!/hall|terem|timi[șş]|sala|casa|house/i.test(hall.split('/')[0])) continue;
-      // Autorul stă chiar în listă, deasupra titlului.
-      const a = text(/font-size:\s*22px;[^"]*">([^<]{3,80})<\/div>/.exec(block)?.[1] ?? '') || undefined;
-      const hu = huByTime.get(s);
+      const hu = huByImg.get(imgKey(block) ?? '');
+      const a = hu?.a || undefined;
       const tt = hu?.t && fold2(hu.t) !== fold2(title) ? { hu: hu.t } : undefined;
-      const tx = hu?.x && hu.x.length < 60 ? { hu: [hall.split('/')[0].trim(), hu.x].filter(Boolean).join(' · ') } : undefined;
-      out.push({ v: 'csiky', t: title, ...(a ? { a } : {}), ...(tt ? { tt } : {}), ...(tx ? { tx } : {}), s, k: /bábsz|puppet|marionet|copii|gyerek/i.test(block) ? 'kids' : 'theatre', u: details || 'https://tm-t.ro/programme', b: decode(ticket ?? '') || undefined, x: [hall.split('/')[0].trim(), note.length < 60 ? note : ''].filter(Boolean).join(' · ') || undefined });
+      out.push({ v: 'csiky', t: title, ...(a ? { a } : {}), ...(tt ? { tt } : {}), s, k: /bábsz|puppet|marionet|copii|gyerek/i.test(block) ? 'kids' : 'theatre', u: details || 'https://tm-t.ro/programme', b: decode(ticket ?? '') || undefined, x: [hall.split('/')[0].trim(), note.length < 60 ? note : ''].filter(Boolean).join(' · ') || undefined });
     }
   }
   return out;
@@ -477,7 +475,8 @@ async function cinemaSite(): Promise<Film[]> {
     const short = (list: string, n: number) => { const p = list.split(/,\s*/).filter(Boolean); return p.slice(0, n).join(', ') + (p.length > n ? ' …' : ''); };
     const by = meta ? `${short(meta[1], 2)} · ${short(meta[2], 2)}, ${meta[3]}` : undefined;
     const intl = dec(/<p class="is-headline[^"]*">([^<]{2,120})<\/p>/.exec(own)?.[1] ?? '');
-    const tt = intl && fold2(intl) !== fold2(name) ? { en: intl } : undefined;
+    // Al doilea titlu e cel original sau internațional; dacă e traducerea românească (are diacritice), nu-l folosim.
+    const tt = intl && fold2(intl) !== fold2(name) && !/[ăâîșțşţ]/i.test(intl) ? { en: intl } : undefined;
     const isEvent = u.includes('/evenimente/');
     const k: Film['k'] = isEvent ? (/stand-?up|comedy/i.test(name) ? 'theatre' : 'concert') : 'film';
     out.push({ v, d: start[1], t: start[2], n: name, ...(by ? { a: by } : {}), ...(tt ? { tt } : {}), u, b: u, x: [label, dub].filter(Boolean).join(', ') || undefined, ...(talk ? { q: `Urmat de ${talk}` } : {}), k });
