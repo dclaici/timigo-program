@@ -1,0 +1,14 @@
+name: Proba csiky (temporar)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import re,urllib.request
+          R=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO/1.0'}),timeout=30).read().decode('utf8','ignore')
+          for u in ['https://tm-t.ro/program?y=2026&m=12','https://tm-t.ro/hu/program?y=2026&m=12']:
+            b=R(u).split('class="type-tribe_events')[1]
+            i=b.find('tribe-address'); print('BLK',u,re.sub(r'\s+',' ',b[:700])); print('ADDR',re.sub(r'\s+',' ',b[i-100:i+300]))
+          PY
