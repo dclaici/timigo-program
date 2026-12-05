@@ -8,7 +8,6 @@ jobs:
           python3 - <<'PY'
           import re,urllib.request
           R=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO/1.0'}),timeout=30).read().decode('utf8','ignore')
-          for u in ['https://tm-t.ro/program?y=2026&m=12','https://tm-t.ro/hu/program?y=2026&m=12']:
-            b=R(u).split('class="type-tribe_events')[1]
-            i=b.find('tribe-address'); print('BLK',u,re.sub(r'\s+',' ',b[:700])); print('ADDR',re.sub(r'\s+',' ',b[i-100:i+300]))
+          b=R('https://tm-t.ro/hu/program?y=2026&m=12').split('class="type-tribe_events')[1:3]
+          for x in b: print('HUB',re.sub(r'\s+',' ',re.sub(r'<img[^>]*>','',x))[600:2600])
           PY
