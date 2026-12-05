@@ -1,0 +1,21 @@
+name: Proba titluri (temporar)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import re,urllib.request
+          def R(u):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'timiGO/1.0'}),timeout=30).read().decode('utf8','ignore')
+            except Exception as e: return 'ERR '+str(e)
+          T=lambda h: re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' | ',re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S)))
+          for u in ['https://cinema-timisoara.ro/filme/socri-de-cosmar/','https://cinema-timisoara.ro/filme/mostenirea/']:
+            t=T(R(u)); i=t.find('Regia'); print('CIN',u,t[max(0,i-900):i+500])
+          for u in ['https://cinema-timisoara.ro/en/','https://cinema-timisoara.ro/en/program/']: print('CINEN',u,R(u)[:200].replace('\n',' '))
+          h=R('https://tm-t.ro/program?y=2026&m=12'); print('CSRO',re.findall(r'class="url" href="([^"]+)"',h)[:4])
+          print('CSHU', [l for l in set(re.findall(r'href="(https://tm-t\.ro/[^"]*)"',h)) if '/hu' in l or 'lang' in l][:10])
+          h2=R('https://tm-t.ro/hu/program?y=2026&m=12'); print('CSHUPAGE',T(h2)[:200]); print('CSHUT',re.findall(r'class="url" href="[^"]+"[^>]*>([^<]+)<',h2)[:6])
+          h3=R('https://www.ort.ro/en/Spectacole.html'); print('ORTEN',T(h3)[:100], re.findall(r'class="titlu-eveniment2"><a href="[^"]+">([^<]+)<',h3)[:6])
+          PY
