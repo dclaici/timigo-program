@@ -1,6 +1,6 @@
 # Schimbări în ghid — 2026-12-07
 
-Locuri: 2056 → 2055. Apărute 0 · dispărute 1 · redenumite 0 · schimbate 3 · site-uri moarte 2.
+Locuri: 2055 → 2055. Apărute 0 · dispărute 0 · redenumite 0 · schimbate 0 · site-uri moarte 2.
 
 ## Redenumite
 - nimic
@@ -9,12 +9,10 @@ Locuri: 2056 → 2055. Apărute 0 · dispărute 1 · redenumite 0 · schimbate 3
 - nimic
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
-- Ceas Floral (monument) · https://www.openstreetmap.org/?mlat=45.75507&mlon=21.23124#map=19/45.75507/21.23124
+- nimic
 
 ## Schimbate
-- LANGOSI.RO (fast_food): programul
-- LANGOSI.RO (fast_food): programul
-- Kaufland (supermarket): programul
+- nimic
 
 ## Site-uri care nu mai merg
 - DHP Gym: https://dhpgym.ro (domeniul nu mai există)
