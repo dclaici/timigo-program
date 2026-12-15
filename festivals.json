@@ -996,6 +996,44 @@
           "n": "Ravi Hazzard",
           "v": 1,
           "k": "concert"
+        },
+        {
+          "d": "2026-12-31",
+          "t": "21:00",
+          "n": "Revelion 2027: DJ ZoleeVee",
+          "v": 1,
+          "k": "concert",
+          "x": "intrare liberă"
+        },
+        {
+          "d": "2026-12-31",
+          "t": "22:00",
+          "n": "Revelion 2027: Phaser",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2026-12-31",
+          "t": "23:00",
+          "n": "Revelion 2027: VUNK",
+          "v": 1,
+          "k": "concert"
+        },
+        {
+          "d": "2027-01-01",
+          "t": "00:00",
+          "n": "Revelion 2027: foc de artificii",
+          "v": 1,
+          "k": "concert",
+          "x": "lansat din zona Bd. I.C. Brătianu"
+        },
+        {
+          "d": "2027-01-01",
+          "t": "00:00",
+          "n": "Revelion 2027: Fun Factory",
+          "v": 1,
+          "k": "concert",
+          "x": "după focul de artificii"
         }
       ],
       "program": "https://visit-timisoara.com/ro/campaigns/targul-de-craciun-2026/program/"
