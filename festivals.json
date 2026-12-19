@@ -744,7 +744,7 @@
         {
           "d": "2026-12-19",
           "t": "17:00",
-          "n": "Giroc Team Spirit",
+          "n": "Multiversz",
           "v": 1,
           "k": "concert",
           "p": false
@@ -799,24 +799,18 @@
         {
           "d": "2026-12-20",
           "t": "17:00",
-          "n": "Rock for Revolution: Sonatic",
-          "v": 1,
+          "n": "Trupa Doi și Etnovocals",
+          "v": 0,
           "k": "concert",
-          "p": false
+          "x": "Foișor"
         },
         {
           "d": "2026-12-20",
           "t": "18:00",
-          "n": "Rock for Revolution: Dincolo de Ziduri",
+          "n": "Rock for Revolution: Sonatic, Dincolo de Ziduri, Robin and The Backstabbers",
           "v": 1,
-          "k": "concert"
-        },
-        {
-          "d": "2026-12-20",
-          "t": "19:00",
-          "n": "Rock for Revolution: Robin and The Backstabbers",
-          "v": 1,
-          "k": "concert"
+          "k": "concert",
+          "x": "în această ordine, de la 18:00"
         },
         {
           "d": "2026-12-22",
