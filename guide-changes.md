@@ -1,6 +1,6 @@
 # Schimbări în ghid — 2026-12-27
 
-Locuri: 2070 → 2069. Apărute 0 · dispărute 1 · redenumite 0 · schimbate 0 · site-uri moarte 1.
+Locuri: 2069 → 2069. Apărute 0 · dispărute 0 · redenumite 0 · schimbate 5 · site-uri moarte 0.
 
 ## Redenumite
 - nimic
@@ -9,10 +9,14 @@ Locuri: 2070 → 2069. Apărute 0 · dispărute 1 · redenumite 0 · schimbate 0
 - nimic
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
-- Casa cu flori (restaurant) — Strada Alba Iulia 1 · https://www.openstreetmap.org/?mlat=45.75472&mlon=21.22685#map=19/45.75472/21.22685
-
-## Schimbate
 - nimic
 
+## Schimbate
+- Casa Timeea - Cofetărie & Laborator (cafe): site: scos
+- La Maria (restaurant): site: scos
+- Pizza Moments (pizza): site: scos
+- Șiș Kebab (fast_food): site: scos
+- Woktagon (restaurant): site: scos
+
 ## Site-uri care nu mai merg
-- La Maria: https://www.pizzalamaria.ro/ (domeniul nu mai există)
+- nimic
