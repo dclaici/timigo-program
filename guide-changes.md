@@ -1,19 +1,18 @@
-# Schimbări în ghid — 2026-12-26
+# Schimbări în ghid — 2026-12-27
 
-Locuri: 2070 → 2070. Apărute 0 · dispărute 0 · redenumite 2 · schimbate 1 · site-uri moarte 1.
+Locuri: 2070 → 2069. Apărute 0 · dispărute 1 · redenumite 0 · schimbate 0 · site-uri moarte 1.
 
 ## Redenumite
-- Casa Bunicii → **Casa Bunicii Piața Unirii** (restaurant) · https://www.openstreetmap.org/?mlat=45.75675&mlon=21.2288#map=19/45.75675/21.2288
-- Casa Bunicii 2 → **Casa Bunicii Dumbrăvița** (restaurant) · https://www.openstreetmap.org/?mlat=45.79671&mlon=21.24283#map=19/45.79671/21.24283
+- nimic
 
 ## Au apărut
 - nimic
 
 ## Au dispărut (închise în OSM/Foursquare sau șterse)
-- nimic
+- Casa cu flori (restaurant) — Strada Alba Iulia 1 · https://www.openstreetmap.org/?mlat=45.75472&mlon=21.22685#map=19/45.75472/21.22685
 
 ## Schimbate
-- Waza Spa Iulius Town (spa): programul
+- nimic
 
 ## Site-uri care nu mai merg
 - La Maria: https://www.pizzalamaria.ro/ (domeniul nu mai există)
